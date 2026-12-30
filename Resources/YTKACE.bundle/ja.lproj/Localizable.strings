@@ -1474,3 +1474,5 @@ This requires a YouTube restart to take effect." = "✅ 再生の復帰機能は
 "Chapters" = "チャプター";
 "Remove Most Relevant" = "「関連度の高い順」を非表示";
 "The Most relevant row of videos on Subscriptions." = "登録チャンネルに表示される、関連度の高い動画の列です。";
+"Open Shorts in Normal Player" = "ショートを通常のプレーヤーで開く";
+"The Shorts tab keeps the Shorts player." = "ショートタブではショートのプレーヤーのままです。";

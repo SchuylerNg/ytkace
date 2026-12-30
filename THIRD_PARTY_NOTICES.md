@@ -40,6 +40,10 @@ MIT License, Copyright (c) 2026 Mark02.
 
 The idea of a search button in the comments header, and how it treats words, quoted phrases and replies, comes from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
 
+## Shorts in the normal player
+
+The idea of opening Shorts in the normal player everywhere except the Shorts tab comes from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
+
 ## Description boxes
 
 The names YouTube gives the "Search inside this video" box (`lens_section`), the Ask box (`input_composer_button`, `youchat_entrypoint`) and the channel section with its link previews (`infocards_section`) in the description, and which shelves hold Most relevant on Subscriptions (`horizontal_shelf`, `horizontal_shelf_slots`), come from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
