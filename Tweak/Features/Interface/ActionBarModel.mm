@@ -1116,33 +1116,51 @@ int YTKACEStripLockups(std::string &message, int depth, const YTKACELockupStrip 
 // The box under the video (comments, Ask, membership...) lists its pages' titles and their contents
 // apart, each marked with the page's type. Taking both out drops the page and its dot.
 const uint64_t YTKACECardModelField = 408379376;
+const uint64_t YTKACECardCommentsPage = 1;
+const uint64_t YTKACECardLiveChatPage = 4;
 const uint64_t YTKACECardMembershipPage = 24;
 const char *const YTKACECardMarker = "video_metadata_carousel";
 
-int YTKACEStripMembershipPage(std::string &pages) {
+struct YTKACECardStrip {
+    bool membership = false;
+    bool others = false;  // Everything but comments and live chat, whatever YouTube adds next.
+};
+
+// Titles are field 1 with their type in 7, contents field 2 with it in 15. 0 if it's neither.
+uint64_t YTKACECardPageType(const PBField &field) {
+    if (field.type != 2 || (field.number != 1 && field.number != 2)) return 0;
+    std::vector<PBField> parts;
+    if (!PBParse(field.bytes, parts)) return 0;
+    for (const PBField &part : parts) {
+        if (part.number == (field.number == 1 ? 7 : 15) && part.type == 0) return part.value;
+    }
+    return 0;
+}
+
+int YTKACEStripCardPages(std::string &pages, YTKACECardStrip strip) {
     std::vector<PBField> fields;
     if (!PBParse(pages, fields)) return 0;
+    std::vector<uint64_t> types;
+    types.reserve(fields.size());
+    bool main = false;
+    for (const PBField &field : fields) {
+        types.push_back(YTKACECardPageType(field));
+        if (field.number == 1 && (types.back() == YTKACECardCommentsPage || types.back() == YTKACECardLiveChatPage)) main = true;
+    }
+    // Without comments or live chat there's nothing to keep the box for, so leave its pages be.
+    if (!main) strip.others = false;
     std::vector<PBField> kept;
     kept.reserve(fields.size());
     int removed = 0, titles = 0;
-    for (PBField &field : fields) {
-        // Titles are field 1 with their type in 7, contents field 2 with it in 15.
-        const bool title = field.number == 1 && field.type == 2;
-        if (title || (field.number == 2 && field.type == 2)) {
-            std::vector<PBField> parts;
-            bool membership = false;
-            if (PBParse(field.bytes, parts)) {
-                for (const PBField &part : parts) {
-                    if (part.number == (title ? 7 : 15) && part.type == 0 && part.value == YTKACECardMembershipPage) membership = true;
-                }
-            }
-            if (membership) {
-                removed++;
-                continue;
-            }
-            if (title) titles++;
+    for (size_t i = 0; i < fields.size(); i++) {
+        const uint64_t type = types[i];
+        const bool other = type != 0 && type != YTKACECardCommentsPage && type != YTKACECardLiveChatPage;
+        if ((strip.membership && type == YTKACECardMembershipPage) || (strip.others && other)) {
+            removed++;
+            continue;
         }
-        kept.push_back(std::move(field));
+        if (fields[i].number == 1 && fields[i].type == 2) titles++;
+        kept.push_back(std::move(fields[i]));
     }
     // The only page: leave it, an empty box would stay behind.
     if (removed == 0 || titles == 0) return 0;
@@ -1150,7 +1168,7 @@ int YTKACEStripMembershipPage(std::string &pages) {
     return removed;
 }
 
-int YTKACEStripMembershipCard(std::string &message, int depth, bool inModel) {
+int YTKACEStripCard(std::string &message, int depth, bool inModel, YTKACECardStrip strip) {
     if (depth > 40) return 0;
     std::vector<PBField> fields;
     if (!PBParse(message, fields)) return 0;
@@ -1158,9 +1176,9 @@ int YTKACEStripMembershipCard(std::string &message, int depth, bool inModel) {
     for (PBField &field : fields) {
         if (field.type != 2) continue;
         if (inModel) {
-            if (field.number == 1) removed += YTKACEStripMembershipPage(field.bytes);
+            if (field.number == 1) removed += YTKACEStripCardPages(field.bytes, strip);
         } else if (PBContains(field.bytes, YTKACECardMarker)) {
-            removed += YTKACEStripMembershipCard(field.bytes, depth + 1, field.number == YTKACECardModelField);
+            removed += YTKACEStripCard(field.bytes, depth + 1, field.number == YTKACECardModelField, strip);
         }
     }
     if (removed != 0) message = PBSerialize(fields);
@@ -1169,12 +1187,15 @@ int YTKACEStripMembershipCard(std::string &message, int depth, bool inModel) {
 
 }  // namespace
 
-static NSData *YTKACEWithoutMembershipCard(NSData *data) {
-    if (!YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.MembershipCardHidden") ||
+static NSData *YTKACEWithoutCardPages(NSData *data) {
+    YTKACECardStrip strip;
+    strip.membership = YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.MembershipCardHidden");
+    strip.others = YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.CommentBoxPagesHidden");
+    if ((!strip.membership && !strip.others) ||
         memmem(data.bytes, data.length, YTKACECardMarker, strlen(YTKACECardMarker)) == NULL) return data;
     std::string message((const char *)data.bytes, data.length);
-    const int removed = YTKACEStripMembershipCard(message, 0, false);
-    YTKACEDebugLog(@"membership", @"card parts removed=%d", removed);
+    const int removed = YTKACEStripCard(message, 0, false, strip);
+    YTKACEDebugLog(@"card", @"card parts removed=%d (membership=%d others=%d)", removed, strip.membership, strip.others);
     return removed == 0 ? data : [NSData dataWithBytes:message.data() length:message.size()];
 }
 
@@ -1209,7 +1230,7 @@ static NSData *YTKACERewrittenResponse(NSData *data) {
     static const char marker[] = "id.video.like.button";
     if (data.length == 0 || !YTKACEFeatureEnabled(@"YTKACE.Preference.Enabled")) return data;
     data = YTKACEWithoutProducts(data, @"watch");
-    data = YTKACEWithoutMembershipCard(data);
+    data = YTKACEWithoutCardPages(data);
     NSArray *order = YTKACEPreferenceObject(@"YTKACE.Preference.ActionBar.Order");
     if (![order isKindOfClass:NSArray.class]) order = @[];
     NSMutableSet *hidden = [NSMutableSet set];

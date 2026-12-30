@@ -1461,3 +1461,5 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "Use quotes to find an exact phrase." = "Tam bir ifadeyi bulmak için tırnak işareti kullanın.";
 "No matching comments found" = "Eşleşen yorum bulunamadı";
 "Couldn't search. Close and reopen the comments." = "Arama yapılamadı. Yorumları kapatıp yeniden açın.";
+"Remove Other Comment Box Pages" = "Yorum kutusundaki diğer sayfaları kaldır";
+"Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Yorum kutusunda kaydırınca çıkan Sor, topluluk ve diğer sayfaları gizler. Canlı sohbet kalır.";

@@ -1461,3 +1461,5 @@ This requires a YouTube restart to take effect." = "✅ 재생 복구 기능이 
 "Use quotes to find an exact phrase." = "정확한 문구를 찾으려면 따옴표를 사용하세요.";
 "No matching comments found" = "일치하는 댓글이 없습니다";
 "Couldn't search. Close and reopen the comments." = "검색할 수 없습니다. 댓글을 닫았다가 다시 여세요.";
+"Remove Other Comment Box Pages" = "댓글 상자의 다른 페이지 제거";
+"Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "댓글 상자에서 스와이프하면 나오는 질문하기, 커뮤니티 등의 페이지를 숨깁니다. 실시간 채팅은 유지됩니다.";

@@ -1461,3 +1461,5 @@ This requires a YouTube restart to take effect." = "✅ سيتم تثبيت آل
 "Use quotes to find an exact phrase." = "استخدم علامات الاقتباس للبحث عن عبارة مطابقة تمامًا.";
 "No matching comments found" = "لم يتم العثور على تعليقات مطابقة";
 "Couldn't search. Close and reopen the comments." = "تعذّر البحث. أغلق التعليقات وافتحها مجددًا.";
+"Remove Other Comment Box Pages" = "إزالة الصفحات الأخرى من مربع التعليقات";
+"Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "إخفاء صفحات «اسأل» والمجتمع وغيرها مما يظهر عند التمرير في مربع التعليقات. تبقى الدردشة المباشرة.";

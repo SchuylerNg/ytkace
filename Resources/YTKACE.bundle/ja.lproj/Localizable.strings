@@ -1461,3 +1461,5 @@ This requires a YouTube restart to take effect." = "✅ 再生の復帰機能は
 "Use quotes to find an exact phrase." = "引用符で囲むと、フレーズを完全一致で検索します。";
 "No matching comments found" = "一致するコメントが見つかりません";
 "Couldn't search. Close and reopen the comments." = "検索できませんでした。コメントを閉じて開き直してください。";
+"Remove Other Comment Box Pages" = "コメントボックスの他のページを削除";
+"Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "コメントボックスでスワイプすると表示される質問、コミュニティなどのページを非表示にします。ライブチャットは残ります。";

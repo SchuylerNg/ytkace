@@ -1461,3 +1461,5 @@ This requires a YouTube restart to take effect." = "✅ 播放恢复钩子将在
 "Use quotes to find an exact phrase." = "使用引号可查找完整短语。";
 "No matching comments found" = "未找到匹配的评论";
 "Couldn't search. Close and reopen the comments." = "无法搜索。请关闭评论后重新打开。";
+"Remove Other Comment Box Pages" = "移除评论框中的其他页面";
+"Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "隐藏在评论框中滑动时出现的询问、社区等页面。实时聊天会保留。";

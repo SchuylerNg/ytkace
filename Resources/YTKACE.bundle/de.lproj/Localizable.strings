@@ -1461,3 +1461,5 @@ Wird erst nach einem Neustart von YouTube wirksam.";
 "Use quotes to find an exact phrase." = "Mit Anführungszeichen suchst du nach einer genauen Wortfolge.";
 "No matching comments found" = "Keine passenden Kommentare gefunden";
 "Couldn't search. Close and reopen the comments." = "Suche nicht möglich. Schließe die Kommentare und öffne sie erneut.";
+"Remove Other Comment Box Pages" = "Andere Seiten im Kommentarfeld entfernen";
+"Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Blendet „Fragen“, Community und andere Seiten aus, zu denen man im Kommentarfeld wischen kann. Der Livechat bleibt.";
