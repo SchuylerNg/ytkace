@@ -1467,3 +1467,5 @@ This requires a YouTube restart to take effect." = "✅ 播放復原功能將於
 "The search box in the video description." = "影片說明中的搜尋框。";
 "Remove Ask in Description" = "移除說明中的提問";
 "The Ask box in the video description, with suggestions like Summarize this video." = "影片說明中的提問框，會顯示「摘要這部影片」等建議。";
+"Remove Link Previews in Description" = "移除說明中的連結預覽";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "頻道下方附圖片的連結，例如 Patreon 或周邊商店。小按鈕會保留。";

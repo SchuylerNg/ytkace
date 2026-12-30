@@ -1418,3 +1418,5 @@
 "The search box in the video description." = "Поле пошуку в описі відео.";
 "Remove Ask in Description" = "Прибрати «Запитати» з опису";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Поле «Запитати» в описі відео з підказками на кшталт «Підсумуй це відео».";
+"Remove Link Previews in Description" = "Прибрати попередній перегляд посилань з опису";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Посилання із зображенням під каналом, як-от Patreon чи магазин. Маленькі кнопки залишаються.";

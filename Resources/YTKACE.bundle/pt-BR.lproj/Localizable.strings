@@ -1425,3 +1425,5 @@
 "The search box in the video description." = "A caixa de pesquisa na descrição do vídeo.";
 "Remove Ask in Description" = "Remover Perguntar da descrição";
 "The Ask box in the video description, with suggestions like Summarize this video." = "A caixa Perguntar na descrição do vídeo, com sugestões como resumir este vídeo.";
+"Remove Link Previews in Description" = "Remover prévias de links da descrição";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Links com imagem abaixo do canal, como Patreon ou loja. Os botões pequenos permanecem.";

@@ -1467,3 +1467,5 @@ This requires a YouTube restart to take effect." = "✅ 播放恢复钩子将在
 "The search box in the video description." = "视频说明中的搜索框。";
 "Remove Ask in Description" = "移除说明中的询问";
 "The Ask box in the video description, with suggestions like Summarize this video." = "视频说明中的询问框，会显示“总结此视频”等建议。";
+"Remove Link Previews in Description" = "移除说明中的链接预览";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "频道下方带图片的链接，例如 Patreon 或周边商店。小按钮会保留。";

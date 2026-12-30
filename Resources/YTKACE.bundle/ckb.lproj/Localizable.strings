@@ -1467,3 +1467,5 @@ This requires a YouTube restart to take effect." = "✅ چاککەرەکانی �
 "The search box in the video description." = "سندوقی گەڕان لە وەسفی ڤیدیۆکەدا.";
 "Remove Ask in Description" = "لابردنی پرسیار لە وەسفدا";
 "The Ask box in the video description, with suggestions like Summarize this video." = "سندوقی پرسیار لە وەسفی ڤیدیۆکەدا، لەگەڵ پێشنیاری وەک پوختەکردنی ئەم ڤیدیۆیە.";
+"Remove Link Previews in Description" = "لابردنی پێشبینینی بەستەرەکان لە وەسفدا";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "بەستەرە وێنەدارەکانی ژێر کەناڵ، وەک Patreon یان فرۆشگا. دوگمە بچووکەکان دەمێننەوە.";

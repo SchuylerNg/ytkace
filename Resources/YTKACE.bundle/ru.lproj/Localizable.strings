@@ -1467,3 +1467,5 @@ This requires a YouTube restart to take effect." = "✅ Восстановлен
 "The search box in the video description." = "Поле поиска в описании видео.";
 "Remove Ask in Description" = "Убрать «Спросить» из описания";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Поле «Спросить» в описании видео с подсказками вроде «Кратко изложи это видео».";
+"Remove Link Previews in Description" = "Убрать превью ссылок из описания";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Ссылки с картинкой под каналом, например на Patreon или магазин. Маленькие кнопки остаются.";

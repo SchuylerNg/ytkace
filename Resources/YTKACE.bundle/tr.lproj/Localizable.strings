@@ -1467,3 +1467,5 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "The search box in the video description." = "Video açıklamasındaki arama kutusu.";
 "Remove Ask in Description" = "Açıklamadaki Sor kutusunu kaldır";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Video açıklamasındaki Sor kutusu; bu videoyu özetle gibi öneriler gösterir.";
+"Remove Link Previews in Description" = "Açıklamadaki bağlantı önizlemelerini kaldır";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Kanalın altındaki resimli bağlantılar, örneğin Patreon veya mağaza. Küçük düğmeler kalır.";

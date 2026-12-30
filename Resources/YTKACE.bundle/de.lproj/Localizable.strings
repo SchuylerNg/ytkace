@@ -1467,3 +1467,5 @@ Wird erst nach einem Neustart von YouTube wirksam.";
 "The search box in the video description." = "Das Suchfeld in der Videobeschreibung.";
 "Remove Ask in Description" = "„Fragen“ in der Beschreibung entfernen";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Das Feld „Fragen“ in der Videobeschreibung mit Vorschlägen wie „Dieses Video zusammenfassen“.";
+"Remove Link Previews in Description" = "Linkvorschauen in der Beschreibung entfernen";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Links mit Bild unter dem Kanal, etwa zu Patreon oder Merch. Die kleinen Tasten bleiben.";

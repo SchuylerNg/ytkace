@@ -1467,3 +1467,5 @@ YouTube doit être redémarré pour que cela prenne effet.";
 "The search box in the video description." = "Le champ de recherche dans la description de la vidéo.";
 "Remove Ask in Description" = "Retirer Demander de la description";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Le champ Demander dans la description de la vidéo, avec des suggestions comme résumer cette vidéo.";
+"Remove Link Previews in Description" = "Retirer les aperçus de liens de la description";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Les liens avec image sous la chaîne, comme Patreon ou la boutique. Les petits boutons restent.";

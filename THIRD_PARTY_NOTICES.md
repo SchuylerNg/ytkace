@@ -42,7 +42,7 @@ The idea of a search button in the comments header, and how it treats words, quo
 
 ## Description boxes
 
-The names YouTube gives the "Search inside this video" box (`lens_section`) and the Ask box (`input_composer_button`, `youchat_entrypoint`) in the description come from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
+The names YouTube gives the "Search inside this video" box (`lens_section`), the Ask box (`input_composer_button`, `youchat_entrypoint`) and the channel section with its link previews (`infocards_section`) in the description come from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
 
 ## visionOS client identifiers
 

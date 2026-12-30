@@ -1450,3 +1450,5 @@ This requires a YouTube restart to take effect." = "✅ Los hooks de recuperaci�
 "The search box in the video description." = "El cuadro de búsqueda en la descripción del video.";
 "Remove Ask in Description" = "Quitar Preguntar de la descripción";
 "The Ask box in the video description, with suggestions like Summarize this video." = "El cuadro Preguntar en la descripción del video, con sugerencias como resumir este video.";
+"Remove Link Previews in Description" = "Quitar vistas previas de enlaces de la descripción";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Enlaces con imagen debajo del canal, como Patreon o la tienda. Los botones pequeños se mantienen.";

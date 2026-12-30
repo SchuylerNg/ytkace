@@ -1467,3 +1467,5 @@ This requires a YouTube restart to take effect." = "✅ 재생 복구 기능이 
 "The search box in the video description." = "동영상 설명에 있는 검색창.";
 "Remove Ask in Description" = "설명의 질문하기 제거";
 "The Ask box in the video description, with suggestions like Summarize this video." = "동영상 설명에 있는 질문하기 상자. 이 동영상 요약과 같은 추천이 표시됩니다.";
+"Remove Link Previews in Description" = "설명의 링크 미리보기 제거";
+"Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "채널 아래에 있는 이미지 링크(Patreon, 굿즈 등). 작은 버튼은 유지됩니다.";

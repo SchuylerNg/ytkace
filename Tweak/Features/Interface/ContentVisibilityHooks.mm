@@ -2794,10 +2794,55 @@ static NSArray *YTKACEWithoutDescriptionBoxes(id receiver, NSArray *sections) {
     return kept;
 }
 
+NSData *YTKACEElementWithoutLinkCards(NSData *entry);
+
+// The same message without its link cards, or nil to keep the one YouTube made.
+static id YTKACEEntryWithoutLinkCards(id entry) {
+    NSData *data = YTKACEElementWithoutLinkCards(YTKACESectionBytes(entry));
+    if (data == nil) return nil;
+    Class registryClass = NSClassFromString(@"GoogleGlobalExtensionRegistry");
+    SEL registrySelector = NSSelectorFromString(@"extensionRegistry");
+    SEL parse = NSSelectorFromString(@"parseFromData:extensionRegistry:error:");
+    // Without the registry the element would come back empty.
+    if (![registryClass respondsToSelector:registrySelector] || ![[entry class] respondsToSelector:parse]) return nil;
+    id registry = ((id (*)(id, SEL))objc_msgSend)(registryClass, registrySelector);
+    if (registry == nil) return nil;
+    id rebuilt = ((id (*)(id, SEL, id, id, NSError **))objc_msgSend)([entry class], parse, data, registry, NULL);
+    return [rebuilt isKindOfClass:[entry class]] ? rebuilt : nil;
+}
+
+// Link previews under the channel in the description (Patreon, merch...). They're part of the
+// channel section's data, so it's rebuilt without them; its buttons stay.
+static NSArray *YTKACEWithoutLinkCards(NSArray *sections) {
+    if (![sections isKindOfClass:NSArray.class] || sections.count == 0 ||
+        !YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.DescriptionLinksHidden")) return sections;
+    NSMutableArray *changed = nil;
+    for (NSUInteger index = 0; index < sections.count; index++) {
+        id section = sections[index];
+        if (!YTKACEBytesContain(YTKACESectionBytes(section), @[@"infocards_section"])) continue;
+        id rebuilt = YTKACEEntryWithoutLinkCards(section);
+        if (rebuilt != nil) {
+            if (changed == nil) changed = [sections mutableCopy];
+            changed[index] = rebuilt;
+            continue;
+        }
+        id itemSection = YTKACEFastChildSel(section, YTKACESelItemSectionRenderer) ?: section;
+        NSArray *contents = YTKACEFastContents(itemSection);
+        if (![contents isKindOfClass:NSMutableArray.class]) continue;
+        for (NSUInteger position = 0; position < contents.count; position++) {
+            id entry = YTKACEEntryWithoutLinkCards(contents[position]);
+            if (entry == nil) continue;
+            [(NSMutableArray *)contents replaceObjectAtIndex:position withObject:entry];
+            YTKACEDebugLog(@"feed", @"description links removed");
+        }
+    }
+    return changed ?: sections;
+}
+
 static NSArray *YTKACEFilteredFeedSections(id receiver, NSArray *sections) {
     YTKACEFeedEnsureFlagObserver();
     NSArray *adFiltered = YTKACEMembersFilteredFeedSections(receiver, YTKACEMixFilteredFeedSections(
-        YTKACEFilterAdSections(YTKACEWithoutDescriptionBoxes(receiver, sections))));
+        YTKACEFilterAdSections(YTKACEWithoutLinkCards(YTKACEWithoutDescriptionBoxes(receiver, sections)))));
     if ([adFiltered isKindOfClass:NSArray.class] && adFiltered.count != 0 &&
         YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.CommentGuidelinesHidden")) {
         NSIndexSet *guidelines = [adFiltered indexesOfObjectsPassingTest:

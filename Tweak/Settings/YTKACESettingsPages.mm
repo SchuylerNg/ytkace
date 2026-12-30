@@ -2288,6 +2288,8 @@ static NSDictionary *YTKACEWatchPageDefinition(void) {
                                @"YTKACE.Preference.Overlay.VideoSearchHidden"),
             YTKACEToggleDetail(@"Remove Ask in Description", @"The Ask box in the video description, with suggestions like Summarize this video.",
                                @"YTKACE.Preference.Overlay.DescriptionAskHidden"),
+            YTKACEToggleDetail(@"Remove Link Previews in Description", @"Links with a picture under the channel, like Patreon or merch. The small buttons stay.",
+                               @"YTKACE.Preference.Overlay.DescriptionLinksHidden"),
             YTKACEToggle(@"Remove Paid Promotion Label", @"YTKACE.Preference.Overlay.PaidPromotionHidden", @"", @""),
             YTKACEToggleDetail(@"Remove Products", @"Hide shopping and product tags in videos, Shorts and feeds.",
                                @"YTKACE.Preference.Overlay.ProductsHidden")

@@ -1213,6 +1213,57 @@ BOOL YTKACEElementUsesTemplate(NSData *entry, NSString *name) {
     return message.compare(0, wanted.size(), wanted) == 0;
 }
 
+namespace {
+
+// A link with a picture in the description's channel section: a card (370471196) whose content (1)
+// is a media lockup (352674673). Featured videos, playlists and channels hold something else there.
+bool YTKACEIsLinkCard(const std::string &entry) {
+    std::string message = entry;
+    for (const uint64_t number : {370471196ULL, 1ULL, 352674673ULL}) {
+        std::vector<PBField> fields;
+        if (!PBParse(message, fields)) return false;
+        const PBField *next = nullptr;
+        for (const PBField &field : fields) {
+            if (field.number == number && field.type == 2) { next = &field; break; }
+        }
+        if (next == nullptr) return false;
+        std::string inner = next->bytes;
+        message.swap(inner);
+    }
+    return true;
+}
+
+int YTKACEStripLinkCards(std::string &message, int depth) {
+    if (depth > 40) return 0;
+    std::vector<PBField> fields;
+    if (!PBParse(message, fields)) return 0;
+    std::vector<PBField> kept;
+    kept.reserve(fields.size());
+    int removed = 0;
+    for (PBField &field : fields) {
+        if (field.type == 2) {
+            if (YTKACEIsLinkCard(field.bytes)) {
+                removed++;
+                continue;
+            }
+            removed += YTKACEStripLinkCards(field.bytes, depth + 1);
+        }
+        kept.push_back(std::move(field));
+    }
+    if (removed != 0) message = PBSerialize(kept);
+    return removed;
+}
+
+}  // namespace
+
+// The description's channel section without its link cards, or nil if there's nothing to take out.
+NSData *YTKACEElementWithoutLinkCards(NSData *entry) {
+    if (!YTKACEElementUsesTemplate(entry, @"infocards_section")) return nil;
+    std::string message((const char *)entry.bytes, entry.length);
+    if (YTKACEStripLinkCards(message, 0) == 0) return nil;
+    return [NSData dataWithBytes:message.data() length:message.size()];
+}
+
 static NSData *YTKACEWithoutCardPages(NSData *data) {
     YTKACECardStrip strip;
     strip.membership = YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.MembershipCardHidden");
