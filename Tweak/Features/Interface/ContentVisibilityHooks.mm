@@ -4129,7 +4129,68 @@ static void YTKACEComboViewContentInset(UIView *receiver, SEL selector) {
                    list.contentOffset.y);
 }
 
+// The Ask button that stays at the bottom of the description ("Summarize the video") isn't in its
+// list: a panel has a footer of its own, and a layer over the list that can hold a button too.
+// Two classes build panels, with the same methods.
+static IMP OriginalPanelSetFooter;
+static IMP OriginalScreenPanelSetFooter;
+static IMP OriginalPanelPrepareOverlay;
+static IMP OriginalScreenPanelPrepareOverlay;
+
+static BOOL YTKACEHidesPanelAsk(id panel, NSString *part) {
+    if (!YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.DescriptionAskHidden")) return NO;
+    id identifier = YTKACEActionNodeGet(panel, @"panelIdentifier");
+    BOOL description = NO;
+    for (NSString *name in @[@"identifierString", @"tag"]) {
+        NSString *value = YTKACEActionNodeGet(identifier, name);
+        if (![value isKindOfClass:NSString.class]) continue;
+        // The app's name for it, then the website's. Ask's own panel, with its text field, has another.
+        if ([value hasPrefix:@"video-description-ep"] || [value hasPrefix:@"engagement-panel-structured-description"]) {
+            description = YES;
+        }
+    }
+    YTKACEDebugLog(@"panel", @"%@ in %@ hidden=%d", part, identifier, description);
+    return description;
+}
+
+static void YTKACEPanelSetFooterWith(IMP original, id self, SEL _cmd, UIView *footer, BOOL fromList) {
+    // No footer is what YouTube sets for panels without one.
+    if (footer != nil && YTKACEHidesPanelAsk(self, @"footer")) {
+        footer = nil;
+        fromList = NO;
+    }
+    if (original != NULL) ((void (*)(id, SEL, id, BOOL))original)(self, _cmd, footer, fromList);
+}
+
+static void YTKACEPanelSetFooter(id self, SEL _cmd, UIView *footer, BOOL fromList) {
+    YTKACEPanelSetFooterWith(OriginalPanelSetFooter, self, _cmd, footer, fromList);
+}
+
+static void YTKACEScreenPanelSetFooter(id self, SEL _cmd, UIView *footer, BOOL fromList) {
+    YTKACEPanelSetFooterWith(OriginalScreenPanelSetFooter, self, _cmd, footer, fromList);
+}
+
+static void YTKACEPanelPrepareOverlay(id self, SEL _cmd, id model) {
+    if (OriginalPanelPrepareOverlay == NULL || YTKACEHidesPanelAsk(self, @"overlay")) return;
+    ((void (*)(id, SEL, id))OriginalPanelPrepareOverlay)(self, _cmd, model);
+}
+
+static void YTKACEScreenPanelPrepareOverlay(id self, SEL _cmd, id model) {
+    if (OriginalScreenPanelPrepareOverlay == NULL || YTKACEHidesPanelAsk(self, @"overlay")) return;
+    ((void (*)(id, SEL, id))OriginalScreenPanelPrepareOverlay)(self, _cmd, model);
+}
+
 void YTKACEInstallContentVisibilityHooks(void) {
+    NSString *setFooter = @"setFooterView:footerFromUnderlyingSectionList:";
+    NSString *prepareOverlay = @"prepareContentOverlayViewForModel:";
+    YTKACEInstallInstanceHook(@"YTEngagementPanelViewControllerImpl", setFooter,
+                              (IMP)YTKACEPanelSetFooter, &OriginalPanelSetFooter);
+    YTKACEInstallInstanceHook(@"YTEngagementPanelBaseScreenViewControllerImpl", setFooter,
+                              (IMP)YTKACEScreenPanelSetFooter, &OriginalScreenPanelSetFooter);
+    YTKACEInstallInstanceHook(@"YTEngagementPanelViewControllerImpl", prepareOverlay,
+                              (IMP)YTKACEPanelPrepareOverlay, &OriginalPanelPrepareOverlay);
+    YTKACEInstallInstanceHook(@"YTEngagementPanelBaseScreenViewControllerImpl", prepareOverlay,
+                              (IMP)YTKACEScreenPanelPrepareOverlay, &OriginalScreenPanelPrepareOverlay);
     YTKACEInstallInstanceHook(@"YTHeaderContentComboView", @"updateCollectionViewContentInset",
                               (IMP)YTKACEComboViewContentInset, &OriginalComboViewContentInset);
     YTKACEInstallInstanceHook(@"YTHeaderContentComboViewController", @"updateCollectionViewInsetsIfNeeded",
