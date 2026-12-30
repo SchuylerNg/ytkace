@@ -1456,3 +1456,8 @@ Cần khởi động lại YouTube để có hiệu lực.";
 "How much each step of the swipe changes the speed." = "Mỗi bước vuốt thay đổi tốc độ bao nhiêu.";
 "Seek Thumbnail Preview" = "Xem trước hình thu nhỏ khi tua";
 "Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Hiện hình thu nhỏ phía trên thanh tiến trình khi tua, thay vì che video.";
+"Search Comments" = "Tìm kiếm bình luận";
+"Adds a search button at the top of comments. Replies aren't searched." = "Thêm nút tìm kiếm ở đầu phần bình luận. Không tìm trong các câu trả lời.";
+"Use quotes to find an exact phrase." = "Dùng dấu ngoặc kép để tìm cụm từ chính xác.";
+"No matching comments found" = "Không tìm thấy bình luận phù hợp";
+"Couldn't search. Close and reopen the comments." = "Không thể tìm kiếm. Hãy đóng rồi mở lại phần bình luận.";

@@ -1456,3 +1456,8 @@ Wird erst nach einem Neustart von YouTube wirksam.";
 "How much each step of the swipe changes the speed." = "Wie stark jeder Schritt beim Wischen das Tempo ändert.";
 "Seek Thumbnail Preview" = "Miniaturvorschau beim Spulen";
 "Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Zeigt beim Spulen ein kleines Vorschaubild über dem Fortschrittsbalken, statt das Video zu verdecken.";
+"Search Comments" = "Kommentare durchsuchen";
+"Adds a search button at the top of comments. Replies aren't searched." = "Fügt oben in den Kommentaren eine Suchtaste hinzu. Antworten werden nicht durchsucht.";
+"Use quotes to find an exact phrase." = "Mit Anführungszeichen suchst du nach einer genauen Wortfolge.";
+"No matching comments found" = "Keine passenden Kommentare gefunden";
+"Couldn't search. Close and reopen the comments." = "Suche nicht möglich. Schließe die Kommentare und öffne sie erneut.";

@@ -460,6 +460,7 @@ static void YTKACEPanelHeaderLayout(UIView *receiver, SEL selector) {
             if ([[renderer description] containsString:@"FEcommunity_page"]) button.hidden = YES;
         }
     }
+    YTKACELayoutCommentSearchButton(receiver);
 }
 
 #pragma mark - Mute, Share and Copy Link buttons

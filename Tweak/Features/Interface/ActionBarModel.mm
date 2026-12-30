@@ -1260,7 +1260,10 @@ static void YTKACEGetWatchMerge(id receiver, SEL selector, NSData *data, id regi
     ((void (*)(id, SEL, id, id))OriginalGetWatchMerge)(receiver, selector, YTKACERewrittenResponse(data), registry);
 }
 
+void YTKACECommentSearchReadResponse(NSData *data);
+
 static id YTKACEWatchNextInit(id receiver, SEL selector, NSData *data, id registry, NSError **error) {
+    YTKACECommentSearchReadResponse(data);
     return ((id (*)(id, SEL, id, id, NSError **))OriginalWatchNextInit)(
         receiver, selector, YTKACERewrittenResponse(data), registry, error);
 }
@@ -1271,6 +1274,7 @@ static id YTKACESearchInit(id receiver, SEL selector, NSData *data, id registry,
 }
 
 static id YTKACEBrowseInit(id receiver, SEL selector, NSData *data, id registry, NSError **error) {
+    YTKACECommentSearchReadResponse(data);
     if (YTKACEFeatureEnabled(@"YTKACE.Preference.Enabled")) data = YTKACEWithoutProducts(data, @"browse");
     return ((id (*)(id, SEL, id, id, NSError **))OriginalBrowseInit)(receiver, selector, data, registry, error);
 }

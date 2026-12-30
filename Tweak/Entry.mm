@@ -28,6 +28,7 @@ static void YTKACEInstallModules(void) {
     YTKACEInstallStartupHooks();
     YTKACEInstallFontHooks();
     YTKACEInstallCommentGIFHooks();
+    YTKACEInstallCommentSearchHooks();
     YTKACEInstallPremiumLogoHooks();
     YTKACEInstallBackgroundPlaybackHooks();
     YTKACEInstallSpeedHooks();

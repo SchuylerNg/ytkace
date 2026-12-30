@@ -2280,6 +2280,8 @@ static NSDictionary *YTKACEWatchPageDefinition(void) {
                                @"YTKACE.Preference.Comments.SortHidden"),
             YTKACEToggleDetail(@"Remove Community Button", @"The community button at the top of comments.",
                                @"YTKACE.Preference.Comments.CommunityHidden"),
+            YTKACEToggleDetail(@"Search Comments", @"Adds a search button at the top of comments. Replies aren't searched.",
+                               @"YTKACE.Preference.Comments.Search"),
             YTKACEToggle(@"Remove Paid Promotion Label", @"YTKACE.Preference.Overlay.PaidPromotionHidden", @"", @""),
             YTKACEToggleDetail(@"Remove Products", @"Hide shopping and product tags in videos, Shorts and feeds.",
                                @"YTKACE.Preference.Overlay.ProductsHidden")

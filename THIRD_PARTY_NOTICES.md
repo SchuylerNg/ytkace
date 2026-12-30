@@ -36,6 +36,10 @@ MIT License, Copyright (c) 2026 Mark02.
 
 `Tweak/Features/Streaming/TVClient.mm` requests streams as YouTube's TV client. The client name, version, device fields and user agent it sends, and the order of requests (a visitor ID from `/guide`, then `/player` with the player's signature timestamp), follow the values and approach published by the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
 
+## Comment search
+
+The idea of a search button in the comments header, and how it treats words, quoted phrases and replies, comes from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
+
 ## visionOS client identifiers
 
 `Tweak/Features/Streaming/HLSPlayback.mm` and `Tweak/Features/Downloads/DirectDownloader.mm` request streams as YouTube's visionOS client. The client name, version, device and OS fields and user agent they send are the values published by [yt-dlp](https://github.com/yt-dlp/yt-dlp), which is released under the Unlicense. No yt-dlp code is used.

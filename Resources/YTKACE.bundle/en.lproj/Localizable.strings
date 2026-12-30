@@ -1467,3 +1467,8 @@ This requires a YouTube restart to take effect.";
 "How much each step of the swipe changes the speed." = "How much each step of the swipe changes the speed.";
 "Seek Thumbnail Preview" = "Seek Thumbnail Preview";
 "Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Shows a small thumbnail above the progress bar while seeking, instead of covering the video.";
+"Search Comments" = "Search Comments";
+"Adds a search button at the top of comments. Replies aren't searched." = "Adds a search button at the top of comments. Replies aren't searched.";
+"Use quotes to find an exact phrase." = "Use quotes to find an exact phrase.";
+"No matching comments found" = "No matching comments found";
+"Couldn't search. Close and reopen the comments." = "Couldn't search. Close and reopen the comments.";

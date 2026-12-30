@@ -1407,3 +1407,8 @@
 "How much each step of the swipe changes the speed." = "Наскільки кожен крок свайпу змінює швидкість.";
 "Seek Thumbnail Preview" = "Мініатюра під час перемотування";
 "Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Під час перемотування показує невелику мініатюру над смугою прогресу, а не поверх усього відео.";
+"Search Comments" = "Пошук у коментарях";
+"Adds a search button at the top of comments. Replies aren't searched." = "Додає кнопку пошуку вгорі коментарів. Пошук у відповідях не виконується.";
+"Use quotes to find an exact phrase." = "Використовуйте лапки, щоб знайти точну фразу.";
+"No matching comments found" = "Відповідних коментарів не знайдено";
+"Couldn't search. Close and reopen the comments." = "Не вдалося виконати пошук. Закрийте й знову відкрийте коментарі.";

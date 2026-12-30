@@ -1414,3 +1414,8 @@
 "How much each step of the swipe changes the speed." = "Quanto cada passo do deslize muda a velocidade.";
 "Seek Thumbnail Preview" = "Prévia em miniatura ao avançar";
 "Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Mostra uma pequena miniatura acima da barra de progresso ao avançar, em vez de cobrir o vídeo.";
+"Search Comments" = "Pesquisar comentários";
+"Adds a search button at the top of comments. Replies aren't searched." = "Adiciona um botão de pesquisa no topo dos comentários. As respostas não são pesquisadas.";
+"Use quotes to find an exact phrase." = "Use aspas para encontrar uma frase exata.";
+"No matching comments found" = "Nenhum comentário correspondente encontrado";
+"Couldn't search. Close and reopen the comments." = "Não foi possível pesquisar. Feche e reabra os comentários.";

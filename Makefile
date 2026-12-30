@@ -48,6 +48,8 @@ YTKACE_FILES = \
 	Tweak/Features/Appearance/StartupHooks.mm \
 	Tweak/Features/Appearance/FontHooks.mm \
 	Tweak/Features/Interface/CommentGIFs.mm \
+	Tweak/Features/Interface/CommentSearch.mm \
+	Tweak/Features/Interface/CommentSearchText.mm \
 	Tweak/Features/Appearance/PremiumLogoHooks.mm \
 	Tweak/Features/Queue/QueueHooks.mm \
 	Tweak/Features/Playback/BackgroundPlaybackHooks.mm \

@@ -1456,3 +1456,8 @@ YouTube doit être redémarré pour que cela prenne effet.";
 "How much each step of the swipe changes the speed." = "De combien chaque pas du balayage change la vitesse.";
 "Seek Thumbnail Preview" = "Aperçu miniature pendant la recherche";
 "Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Affiche une petite miniature au-dessus de la barre de progression pendant la recherche, au lieu de couvrir la vidéo.";
+"Search Comments" = "Rechercher dans les commentaires";
+"Adds a search button at the top of comments. Replies aren't searched." = "Ajoute un bouton de recherche en haut des commentaires. Les réponses ne sont pas incluses.";
+"Use quotes to find an exact phrase." = "Utilisez des guillemets pour rechercher une expression exacte.";
+"No matching comments found" = "Aucun commentaire correspondant";
+"Couldn't search. Close and reopen the comments." = "Recherche impossible. Fermez puis rouvrez les commentaires.";

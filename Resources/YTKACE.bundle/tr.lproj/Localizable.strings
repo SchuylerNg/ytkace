@@ -1456,3 +1456,8 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "How much each step of the swipe changes the speed." = "Kaydırmanın her adımında hızın ne kadar değişeceği.";
 "Seek Thumbnail Preview" = "Sararken Küçük Resim Önizlemesi";
 "Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Sararken videoyu kaplamak yerine ilerleme çubuğunun üstünde küçük bir resim gösterir.";
+"Search Comments" = "Yorumlarda Ara";
+"Adds a search button at the top of comments. Replies aren't searched." = "Yorumların üstüne bir arama düğmesi ekler. Yanıtlarda arama yapılmaz.";
+"Use quotes to find an exact phrase." = "Tam bir ifadeyi bulmak için tırnak işareti kullanın.";
+"No matching comments found" = "Eşleşen yorum bulunamadı";
+"Couldn't search. Close and reopen the comments." = "Arama yapılamadı. Yorumları kapatıp yeniden açın.";
