@@ -190,6 +190,7 @@ void YTKACERegisterDefaults(void) {
         @"YTKACE.Preference.Tabs.Startup": @"",
         @"YTKACE.Preference.Feed.HomeTabsHidden": @NO,
         @"YTKACE.Preference.Feed.SubscriptionsChannelsHidden": @NO,
+        @"YTKACE.Preference.Feed.MostRelevantHidden": @NO,
         @"YTKACE.Preference.Shorts.LimitEnabled": @NO,
         @"YTKACE.Preference.Shorts.FeedHidden": @NO,
         @"YTKACE.Preference.Shorts.HomeKept": @NO,

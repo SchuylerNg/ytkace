@@ -1472,3 +1472,5 @@ This requires a YouTube restart to take effect." = "✅ 재생 복구 기능이 
 "Community Chapters" = "커뮤니티 챕터";
 "Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "YouTube 챕터가 자동 생성이거나 없을 때 SponsorBlock 챕터를 사용합니다. 크리에이터가 만든 챕터는 유지됩니다.";
 "Chapters" = "챕터";
+"Remove Most Relevant" = "관련성 높은 동영상 숨기기";
+"The Most relevant row of videos on Subscriptions." = "구독에 표시되는 관련성 높은 동영상 줄입니다.";

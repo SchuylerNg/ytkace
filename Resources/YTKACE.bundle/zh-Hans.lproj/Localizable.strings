@@ -1472,3 +1472,5 @@ This requires a YouTube restart to take effect." = "✅ 播放恢复钩子将在
 "Community Chapters" = "社区章节";
 "Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "当 YouTube 的章节是自动生成或没有章节时，使用 SponsorBlock 的章节。创作者添加的章节会保留。";
 "Chapters" = "章节";
+"Remove Most Relevant" = "隐藏“最相关”";
+"The Most relevant row of videos on Subscriptions." = "订阅内容中的“最相关”视频行。";

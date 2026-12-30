@@ -1472,3 +1472,5 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "Community Chapters" = "Topluluk Bölümleri";
 "Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "YouTube'un bölümleri otomatikse veya yoksa SponsorBlock bölümlerini kullanır. İçerik üreticinin bölümleri kalır.";
 "Chapters" = "Bölümler";
+"Remove Most Relevant" = "En Alakalı Bölümünü Gizle";
+"The Most relevant row of videos on Subscriptions." = "Abonelikler'deki “En alakalı” video sırası.";

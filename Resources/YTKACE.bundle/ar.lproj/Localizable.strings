@@ -1472,3 +1472,5 @@ This requires a YouTube restart to take effect." = "✅ سيتم تثبيت آل
 "Community Chapters" = "فصول المجتمع";
 "Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "استخدام فصول SponsorBlock عندما تكون فصول YouTube تلقائية أو غير موجودة. تبقى الفصول التي أضافها صانع المحتوى.";
 "Chapters" = "الفصول";
+"Remove Most Relevant" = "إخفاء الأكثر صلة";
+"The Most relevant row of videos on Subscriptions." = "صف الفيديوهات «الأكثر صلة» في الاشتراكات.";

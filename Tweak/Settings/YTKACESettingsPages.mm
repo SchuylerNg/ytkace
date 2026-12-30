@@ -2317,6 +2317,8 @@ static NSDictionary *YTKACEFeedDefinition(void) {
                                @"YTKACE.Preference.Navigation.TopicsHidden"),
             YTKACEToggleDetail(@"Remove Channel List", @"Hide the list of channels on Subscriptions.",
                                @"YTKACE.Preference.Feed.SubscriptionsChannelsHidden"),
+            YTKACEToggleDetail(@"Remove Most Relevant", @"The Most relevant row of videos on Subscriptions.",
+                               @"YTKACE.Preference.Feed.MostRelevantHidden"),
             YTKACEToggleDetail(@"Stop Feed Previews", @"Don't play videos in the feed when you scroll or rest a finger on them.",
                                @"YTKACE.Preference.Feed.InlinePlaybackDisabled"),
             YTKACEToggleDetail(@"Keep Previews Muted", @"Volume buttons don't turn on sound for feed previews.",

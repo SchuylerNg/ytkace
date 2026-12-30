@@ -1472,3 +1472,5 @@ This requires a YouTube restart to take effect." = "✅ 播放復原功能將於
 "Community Chapters" = "社群章節";
 "Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "當 YouTube 的章節是自動產生或沒有章節時，使用 SponsorBlock 的章節。創作者加入的章節會保留。";
 "Chapters" = "章節";
+"Remove Most Relevant" = "隱藏「最相關」";
+"The Most relevant row of videos on Subscriptions." = "訂閱內容中的「最相關」影片列。";

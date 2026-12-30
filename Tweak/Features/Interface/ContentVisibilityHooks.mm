@@ -2342,6 +2342,8 @@ static NSArray<NSString *> *YTKACEHorizontalShelfBytesMarkers(void) {
     static dispatch_once_t t;
     dispatch_once(&t, ^{ v = @[
         @"horizontal_shelf.eml",
+        // The same shelf: which ending YouTube sends changes between requests.
+        @"horizontal_shelf.e-wb",
         // Top news rows, with clips that play in the feed.
         @"news_shelf_inline_playback",
     ]; });
@@ -2753,9 +2755,25 @@ static BOOL YTKACEElementUsesAnyTemplate(NSData *entry, NSArray<NSString *> *nam
     return NO;
 }
 
-// Boxes in the video description: "Search inside this video", which YouTube calls the Lens
-// section, and Ask ("Summarize this video"), which comes as either of two elements.
-static NSArray *YTKACEWithoutDescriptionBoxes(id receiver, NSArray *sections) {
+// Whether an entry is a box to take out. A Shorts shelf can come as a horizontal shelf as well,
+// and has its own setting.
+static BOOL YTKACEIsNamedBox(NSData *entry, NSArray<NSString *> *names) {
+    if (!YTKACEElementUsesAnyTemplate(entry, names)) return NO;
+    return !YTKACEElementUsesAnyTemplate(entry, @[@"horizontal_shelf", @"horizontal_shelf_slots"]) ||
+        !YTKACEBytesContain(entry, @[@"shorts_shelf", @"reel_shelf", @"shorts_grid", @"reel_carousel"]);
+}
+
+// The first template named in an entry, for the debug log.
+static NSString *YTKACEFirstTemplate(NSData *entry) {
+    NSString *text = entry.length == 0 ? nil : [[NSString alloc] initWithData:entry encoding:NSISOLatin1StringEncoding];
+    NSRange range = [text rangeOfString:@"[a-z0-9_]+\\.e[a-z-]+\\|" options:NSRegularExpressionSearch];
+    return text == nil || range.location == NSNotFound ? @"-" : [text substringWithRange:range];
+}
+
+// "Most relevant" on Subscriptions, which is a horizontal shelf, and boxes in the video
+// description: "Search inside this video", which YouTube calls the Lens section, and Ask
+// ("Summarize this video"), which comes as either of two elements.
+static NSArray *YTKACEWithoutNamedBoxes(id receiver, NSArray *sections) {
     if (![sections isKindOfClass:NSArray.class] || sections.count == 0) return sections;
     NSMutableArray<NSString *> *names = [NSMutableArray array];
     if (YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.VideoSearchHidden")) [names addObject:@"lens_section"];
@@ -2764,13 +2782,20 @@ static NSArray *YTKACEWithoutDescriptionBoxes(id receiver, NSArray *sections) {
         YTKACEShortsSurface(receiver) == YTKACEFeedSurfaceUnknown) {
         [names addObjectsFromArray:@[@"input_composer_button", @"youchat_entrypoint"]];
     }
+    if (YTKACEFeatureEnabled(@"YTKACE.Preference.Feed.MostRelevantHidden") &&
+        YTKACEShortsSurface(receiver) == YTKACEFeedSurfaceSubscriptions) {
+        [names addObjectsFromArray:@[@"horizontal_shelf", @"horizontal_shelf_slots"]];
+        for (id section in sections) {
+            YTKACEDebugLog(@"feed", @"subscriptions section %@", YTKACEFirstTemplate(YTKACESectionBytes(section)));
+        }
+    }
     if (names.count == 0) return sections;
     NSMutableIndexSet *gone = [NSMutableIndexSet indexSet];
     for (NSUInteger index = 0; index < sections.count; index++) {
         id section = sections[index];
         NSData *bytes = YTKACESectionBytes(section);
         if (!YTKACEBytesContain(bytes, names)) continue;
-        if (YTKACEElementUsesAnyTemplate(bytes, names)) {
+        if (YTKACEIsNamedBox(bytes, names)) {
             [gone addIndex:index];
             continue;
         }
@@ -2778,9 +2803,9 @@ static NSArray *YTKACEWithoutDescriptionBoxes(id receiver, NSArray *sections) {
         NSArray *contents = YTKACEFastContents(itemSection);
         NSIndexSet *boxes = [contents indexesOfObjectsPassingTest:
             ^BOOL(id entry, __unused NSUInteger position, __unused BOOL *stop) {
-            return YTKACEElementUsesAnyTemplate(YTKACESectionBytes(entry), names);
+            return YTKACEIsNamedBox(YTKACESectionBytes(entry), names);
         }];
-        YTKACEDebugLog(@"feed", @"description boxes: %lu of %lu entries", (unsigned long)boxes.count, (unsigned long)contents.count);
+        YTKACEDebugLog(@"feed", @"named boxes: %lu of %lu entries", (unsigned long)boxes.count, (unsigned long)contents.count);
         if (boxes.count == 0) continue;
         if (boxes.count == contents.count) {
             [gone addIndex:index];
@@ -2842,7 +2867,7 @@ static NSArray *YTKACEWithoutLinkCards(NSArray *sections) {
 static NSArray *YTKACEFilteredFeedSections(id receiver, NSArray *sections) {
     YTKACEFeedEnsureFlagObserver();
     NSArray *adFiltered = YTKACEMembersFilteredFeedSections(receiver, YTKACEMixFilteredFeedSections(
-        YTKACEFilterAdSections(YTKACEWithoutLinkCards(YTKACEWithoutDescriptionBoxes(receiver, sections)))));
+        YTKACEFilterAdSections(YTKACEWithoutLinkCards(YTKACEWithoutNamedBoxes(receiver, sections)))));
     if ([adFiltered isKindOfClass:NSArray.class] && adFiltered.count != 0 &&
         YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.CommentGuidelinesHidden")) {
         NSIndexSet *guidelines = [adFiltered indexesOfObjectsPassingTest:
