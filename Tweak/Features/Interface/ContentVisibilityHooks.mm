@@ -2236,6 +2236,8 @@ static BOOL YTKACEIsGenericShortsThumbMarker(NSString *marker) {
     return marker.length != 0 &&
         [YTKACEShortsThumbBytesMarkers() containsObject:marker];
 }
+// The names of YouTube's templates end in .eml, .eml-fe, .e-wb or others, and which one it sends
+// changes between requests, so the markers below stop at ".e" or leave the ending out.
 static NSArray<NSString *> *YTKACECommunityBytesMarkers(void) {
     static NSArray<NSString *> *v;
     static dispatch_once_t t;
@@ -2247,42 +2249,28 @@ static NSArray<NSString *> *YTKACECommunityBytesMarkers(void) {
         @"id.ui.backstage.post",
         @"id.ui.backstage.post_menu_button",
         @"id_ui_backstage_original_post",
-        @"image_post_root.eml",
+        @"image_post_root.e",
         @"image_post_responsive_root",
         @"backstage.post",
         @"images_post_responsive_root",
-        @"images_post_responsive_root.eml",
         @"images_post_root",
-        @"images_post_root.eml",
         @"images_post_root_slim",
-        @"images_post_root_slim.eml",
         @"images_post_slim",
         @"options_post_responsive_root",
-        @"options_post_responsive_root.eml",
         @"options_post_root",
         @"poll_post_responsive_root",
-        @"poll_post_responsive_root.eml",
         @"poll_post_root",
         @"post_base_wrapper",
-        @"post_base_wrapper.eml",
         @"post_base_wrapper_slim",
-        @"post_base_wrapper_slim.eml",
         @"post_shelf",
         @"post_shelf_slim",
-        @"post_shelf_slim.eml",
         @"shared_post_responsive_root",
-        @"shared_post_responsive_root.eml",
         @"shared_post_root",
-        @"shared_post_root.eml",
         @"text_post_responsive_root",
-        @"text_post_responsive_root.eml",
         @"text_post_root",
-        @"text_post_root.eml",
         @"text_post_root_slim",
         @"videos_post_responsive_root",
-        @"videos_post_responsive_root.eml",
         @"videos_post_root",
-        @"videos_post_root.eml",
         @"channel_post_bulletin",
         @"FEpost_home",
         @"PostItemIndicatorState",
@@ -2305,8 +2293,8 @@ static NSArray<NSString *> *YTKACEPlayableBytesMarkers(void) {
         @"playables_shelf", @"playableshelf",
         @"playable_game", @"playablegame",
         @"playables.shelf", @"playable.game",
-        @".com/playables/", @"playables_shelf.eml",
-        @"playable_card.eml",
+        @".com/playables/",
+        @"playable_card.e",
         @"horizontal_gaming_shelf", @"mini_game_card"
     ]; });
     return v;
@@ -2341,9 +2329,7 @@ static NSArray<NSString *> *YTKACEHorizontalShelfBytesMarkers(void) {
     static NSArray<NSString *> *v;
     static dispatch_once_t t;
     dispatch_once(&t, ^{ v = @[
-        @"horizontal_shelf.eml",
-        // The same shelf: which ending YouTube sends changes between requests.
-        @"horizontal_shelf.e-wb",
+        @"horizontal_shelf.e",
         // Top news rows, with clips that play in the feed.
         @"news_shelf_inline_playback",
     ]; });
@@ -3971,7 +3957,7 @@ static void YTKACEAddSections(id receiver, SEL selector, NSArray *sections) {
 static IMP OriginalSetupSectionList;
 
 static BOOL YTKACEIsGuidelinesSection(id section) {
-    NSData *pattern = [@"community_guidelines.eml" dataUsingEncoding:NSASCIIStringEncoding];
+    NSData *pattern = [@"community_guidelines.e" dataUsingEncoding:NSASCIIStringEncoding];
     NSData *bytes = YTKACESectionBytes(section) ?: YTKACEDescendantBytes(section);
     if (bytes.length == 0 ||
         [bytes rangeOfData:pattern options:0

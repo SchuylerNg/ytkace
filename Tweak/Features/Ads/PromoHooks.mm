@@ -345,7 +345,8 @@ static NSData *YTKACEPremiumTrimmed(id receiver, NSData *data) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         needle = [@"SPunlimited" dataUsingEncoding:NSASCIIStringEncoding];
-        header = [@"page_header.eml" dataUsingEncoding:NSASCIIStringEncoding];
+        // The ending varies: .eml, .eml-js-fe, .e-js-wb...
+        header = [@"page_header.e" dataUsingEncoding:NSASCIIStringEncoding];
     });
     NSData *trimmed = nil;
     NSRange all = NSMakeRange(0, data.length);

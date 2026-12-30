@@ -799,7 +799,8 @@ static BOOL YTKACENodeIsInVideoSubtitle(id node) {
         id component = YTKACEElementsValue(controller, @"owningComponent");
         if (component != nil) {
             NSString *uri = [YTKACEElementsValue(component, @"templateURI") description];
-            return [uri hasPrefix:@"video_subtitle.eml"];
+            // The ending varies: .eml, .eml-fe, .e-wb...
+            return [uri hasPrefix:@"video_subtitle.e"];
         }
         controller = YTKACEElementsValue(controller, @"parent");
     }
