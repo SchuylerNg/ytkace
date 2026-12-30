@@ -587,6 +587,53 @@ YTKACE_HINT_SETTER(3)
 YTKACE_HINT_SETTER(4)
 YTKACE_HINT_SETTER(5)
 
+#pragma mark - Seek thumbnail preview
+
+// While seeking, YouTube covers the video with a "big board" of the frame under the finger.
+// The player bar still has the small preview that came before it, and shows it by itself
+// once the bar is told there are no big boards.
+static NSString * const YTKACESeekThumbnailKey = @"Player.SeekThumbnailPreview";
+
+static IMP OriginalBigBoardsEnabled;
+static IMP OriginalCanShowBigBoards;
+static IMP OriginalScrubToPoint;
+
+static BOOL YTKACEFlag(id object, NSString *name) {
+    SEL selector = NSSelectorFromString(name);
+    return [object respondsToSelector:selector] && ((BOOL (*)(id, SEL))objc_msgSend)(object, selector);
+}
+
+static BOOL YTKACEBigBoardsEnabled(id receiver, SEL selector) {
+    if (YTKACEOn(YTKACESeekThumbnailKey)) return NO;
+    return ((BOOL (*)(id, SEL))OriginalBigBoardsEnabled)(receiver, selector);
+}
+
+static BOOL YTKACECanShowBigBoards(id receiver, SEL selector) {
+    // The small preview stays hidden without storyboards and during fine scrubbing.
+    if (YTKACEOn(YTKACESeekThumbnailKey) && YTKACEFlag(receiver, @"isStoryboardEnabled") &&
+        !YTKACEFlag(receiver, @"isFineScrubberActive")) {
+        return NO;
+    }
+    return ((BOOL (*)(id, SEL))OriginalCanShowBigBoards)(receiver, selector);
+}
+
+static void YTKACEScrubToPoint(UIView *receiver, SEL selector, CGPoint point, double time) {
+    ((void (*)(id, SEL, CGPoint, double))OriginalScrubToPoint)(receiver, selector, point, time);
+    if (!YTKACEOn(YTKACESeekThumbnailKey)) return;
+    UIView *preview = YTKACEGet(receiver, @"storyboardFrameView");
+    if (![preview isKindOfClass:UIView.class] || preview.hidden || preview.superview == nil) return;
+    preview.layer.cornerRadius = 8.0;
+    preview.layer.cornerCurve = kCACornerCurveContinuous;
+    preview.clipsToBounds = YES;
+    // YouTube has just placed both. The time pill stays in the middle, so the preview would
+    // slide under it there; keep the preview above it.
+    UIView *pill = YTKACEGet(receiver, @"watchScrubbedTimestampView");
+    if (![pill isKindOfClass:UIView.class] || pill.hidden || CGRectIsEmpty(pill.bounds)) return;
+    const CGRect pillFrame = [pill convertRect:pill.bounds toView:preview.superview];
+    const CGFloat overlap = CGRectGetMaxY(preview.frame) - (CGRectGetMinY(pillFrame) - 8.0);
+    if (overlap > 0.0) preview.center = CGPointMake(preview.center.x, preview.center.y - overlap);
+}
+
 #pragma mark - Install
 
 void YTKACEInstallPlayerExtrasHooks(void) {
@@ -607,6 +654,12 @@ void YTKACEInstallPlayerExtrasHooks(void) {
     YTKACEInstallInstanceHook(@"YTInlinePlayerBarContainerView",
                               @"inlinePlayerBarView:didScrubToChapteredTime:shouldSnap:",
                               (IMP)YTKACEScrubToChapter, &OriginalScrubToChapter);
+    YTKACEInstallInstanceHook(@"YTMainAppVideoPlayerOverlayViewController", @"isBigBoardsEnabled",
+                              (IMP)YTKACEBigBoardsEnabled, &OriginalBigBoardsEnabled);
+    YTKACEInstallInstanceHook(@"YTMainAppVideoPlayerOverlayViewController", @"canShowBigBoards",
+                              (IMP)YTKACECanShowBigBoards, &OriginalCanShowBigBoards);
+    YTKACEInstallInstanceHook(@"YTInlinePlayerBarContainerView", @"didScrubToPoint:withTime:",
+                              (IMP)YTKACEScrubToPoint, &OriginalScrubToPoint);
     YTKACEInstallAudioTrack();
     YTKACEInstallInstanceHook(@"YTReelTopBarView", @"didMoveToWindow",
                               (IMP)YTKACEReelTopBarMove, &OriginalReelTopBarMove);

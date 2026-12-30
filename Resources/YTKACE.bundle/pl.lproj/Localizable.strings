@@ -1437,3 +1437,5 @@ This requires a YouTube restart to take effect." = "✅ Przywracanie odtwarzania
 "Some videos didn't load. Try again to get them all." = "Niektóre filmy się nie wczytały. Spróbuj ponownie, aby pobrać wszystkie.";
 "Swipe Speed Step" = "Krok prędkości przesuwania";
 "How much each step of the swipe changes the speed." = "O ile każdy krok przesunięcia zmienia prędkość.";
+"Seek Thumbnail Preview" = "Podgląd miniatury przy przewijaniu";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Podczas przewijania pokazuje małą miniaturę nad paskiem postępu zamiast zasłaniać film.";

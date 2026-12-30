@@ -1437,3 +1437,5 @@ This requires a YouTube restart to take effect." = "✅ Los hooks de recuperaci�
 "Some videos didn't load. Try again to get them all." = "Algunos vídeos no se cargaron. Inténtalo de nuevo para obtenerlos todos.";
 "Swipe Speed Step" = "Paso de velocidad al deslizar";
 "How much each step of the swipe changes the speed." = "Cuánto cambia la velocidad con cada paso al deslizar.";
+"Seek Thumbnail Preview" = "Vista previa en miniatura al buscar";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Muestra una miniatura sobre la barra de progreso al buscar, en lugar de cubrir el vídeo.";

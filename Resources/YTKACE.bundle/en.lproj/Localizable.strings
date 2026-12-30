@@ -1465,3 +1465,5 @@ This requires a YouTube restart to take effect.";
 "Some videos didn't load. Try again to get them all." = "Some videos didn't load. Try again to get them all.";
 "Swipe Speed Step" = "Swipe Speed Step";
 "How much each step of the swipe changes the speed." = "How much each step of the swipe changes the speed.";
+"Seek Thumbnail Preview" = "Seek Thumbnail Preview";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Shows a small thumbnail above the progress bar while seeking, instead of covering the video.";

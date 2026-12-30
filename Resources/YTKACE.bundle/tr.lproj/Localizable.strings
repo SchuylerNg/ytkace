@@ -1454,3 +1454,5 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "Some videos didn't load. Try again to get them all." = "Bazı videolar yüklenmedi. Hepsini almak için tekrar deneyin.";
 "Swipe Speed Step" = "Kaydırma Hız Adımı";
 "How much each step of the swipe changes the speed." = "Kaydırmanın her adımında hızın ne kadar değişeceği.";
+"Seek Thumbnail Preview" = "Sararken Küçük Resim Önizlemesi";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Sararken videoyu kaplamak yerine ilerleme çubuğunun üstünde küçük bir resim gösterir.";

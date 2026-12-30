@@ -1454,3 +1454,5 @@ This requires a YouTube restart to take effect." = "✅ چاککەرەکانی �
 "Some videos didn't load. Try again to get them all." = "هەندێک ڤیدیۆ بار نەبوون. دووبارە هەوڵ بدەرەوە بۆ وەرگرتنی هەموویان.";
 "Swipe Speed Step" = "هەنگاوی خێرایی خشاندن";
 "How much each step of the swipe changes the speed." = "هەر هەنگاوێکی خشاندن چەند خێرایی دەگۆڕێت.";
+"Seek Thumbnail Preview" = "پێشبینینی وێنۆچکە لە کاتی گەڕان";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "لە کاتی گەڕاندا وێنۆچکەیەکی بچووک لەسەر هێڵی پێشکەوتن پیشان دەدات، لەجیاتی داپۆشینی ڤیدیۆکە.";

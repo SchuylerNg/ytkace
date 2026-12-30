@@ -1454,3 +1454,5 @@ This requires a YouTube restart to take effect." = "✅ 播放恢复钩子将在
 "Some videos didn't load. Try again to get them all." = "部分视频未能加载。请重试以获取全部。";
 "Swipe Speed Step" = "滑动速度步长";
 "How much each step of the swipe changes the speed." = "滑动每一步改变的速度。";
+"Seek Thumbnail Preview" = "拖动进度缩略图预览";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "拖动进度时在进度条上方显示小缩略图，而不是覆盖整个视频。";

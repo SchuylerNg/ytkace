@@ -1454,3 +1454,5 @@ Cần khởi động lại YouTube để có hiệu lực.";
 "Some videos didn't load. Try again to get them all." = "Một số video chưa tải được. Hãy thử lại để lấy đủ.";
 "Swipe Speed Step" = "Bước tốc độ khi vuốt";
 "How much each step of the swipe changes the speed." = "Mỗi bước vuốt thay đổi tốc độ bao nhiêu.";
+"Seek Thumbnail Preview" = "Xem trước hình thu nhỏ khi tua";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Hiện hình thu nhỏ phía trên thanh tiến trình khi tua, thay vì che video.";

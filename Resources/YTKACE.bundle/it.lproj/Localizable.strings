@@ -1454,3 +1454,5 @@ Richiede il riavvio di YouTube.";
 "Some videos didn't load. Try again to get them all." = "Alcuni video non sono stati caricati. Riprova per averli tutti.";
 "Swipe Speed Step" = "Passo velocità scorrimento";
 "How much each step of the swipe changes the speed." = "Di quanto cambia la velocità a ogni passo dello scorrimento.";
+"Seek Thumbnail Preview" = "Anteprima in miniatura durante la ricerca";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Mostra una piccola miniatura sopra la barra di avanzamento durante la ricerca, invece di coprire il video.";

@@ -1405,3 +1405,5 @@
 "Some videos didn't load. Try again to get them all." = "Деякі відео не завантажилися. Спробуйте ще раз, щоб отримати всі.";
 "Swipe Speed Step" = "Крок швидкості свайпу";
 "How much each step of the swipe changes the speed." = "Наскільки кожен крок свайпу змінює швидкість.";
+"Seek Thumbnail Preview" = "Мініатюра під час перемотування";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Під час перемотування показує невелику мініатюру над смугою прогресу, а не поверх усього відео.";

@@ -1454,3 +1454,5 @@ YouTube doit être redémarré pour que cela prenne effet.";
 "Some videos didn't load. Try again to get them all." = "Certaines vidéos n'ont pas été chargées. Réessayez pour toutes les obtenir.";
 "Swipe Speed Step" = "Pas de vitesse du balayage";
 "How much each step of the swipe changes the speed." = "De combien chaque pas du balayage change la vitesse.";
+"Seek Thumbnail Preview" = "Aperçu miniature pendant la recherche";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Affiche une petite miniature au-dessus de la barre de progression pendant la recherche, au lieu de couvrir la vidéo.";

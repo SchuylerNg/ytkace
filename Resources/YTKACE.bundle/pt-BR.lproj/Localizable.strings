@@ -1412,3 +1412,5 @@
 "Some videos didn't load. Try again to get them all." = "Alguns vídeos não carregaram. Tente de novo para obter todos.";
 "Swipe Speed Step" = "Passo da velocidade ao deslizar";
 "How much each step of the swipe changes the speed." = "Quanto cada passo do deslize muda a velocidade.";
+"Seek Thumbnail Preview" = "Prévia em miniatura ao avançar";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "Mostra uma pequena miniatura acima da barra de progresso ao avançar, em vez de cobrir o vídeo.";

@@ -1454,3 +1454,5 @@ This requires a YouTube restart to take effect." = "✅ Восстановлен
 "Some videos didn't load. Try again to get them all." = "Некоторые видео не загрузились. Повторите попытку, чтобы получить все.";
 "Swipe Speed Step" = "Шаг скорости свайпа";
 "How much each step of the swipe changes the speed." = "Насколько каждый шаг свайпа меняет скорость.";
+"Seek Thumbnail Preview" = "Миниатюра при перемотке";
+"Shows a small thumbnail above the progress bar while seeking, instead of covering the video." = "При перемотке показывает небольшую миниатюру над полосой прогресса, а не поверх всего видео.";
