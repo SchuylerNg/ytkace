@@ -1465,3 +1465,5 @@ This requires a YouTube restart to take effect." = "✅ Восстановлен
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Скрывает «Спросить», сообщество и другие страницы, которые можно пролистать в блоке комментариев. Чат трансляции остаётся.";
 "Remove Search Inside This Video" = "Убрать поиск в этом видео";
 "The search box in the video description." = "Поле поиска в описании видео.";
+"Remove Ask in Description" = "Убрать «Спросить» из описания";
+"The Ask box in the video description, with suggestions like Summarize this video." = "Поле «Спросить» в описании видео с подсказками вроде «Кратко изложи это видео».";

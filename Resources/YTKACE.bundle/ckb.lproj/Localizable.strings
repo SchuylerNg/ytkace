@@ -1465,3 +1465,5 @@ This requires a YouTube restart to take effect." = "✅ چاککەرەکانی �
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "پەڕەکانی پرسیار و کۆمەڵگا و ئەوانی تر بشارەوە کە لە سندوقی لێدوانەکاندا بە ڕاکێشان دەردەکەون. چاتی ڕاستەوخۆ دەمێنێتەوە.";
 "Remove Search Inside This Video" = "لابردنی گەڕان لەناو ئەم ڤیدیۆیەدا";
 "The search box in the video description." = "سندوقی گەڕان لە وەسفی ڤیدیۆکەدا.";
+"Remove Ask in Description" = "لابردنی پرسیار لە وەسفدا";
+"The Ask box in the video description, with suggestions like Summarize this video." = "سندوقی پرسیار لە وەسفی ڤیدیۆکەدا، لەگەڵ پێشنیاری وەک پوختەکردنی ئەم ڤیدیۆیە.";

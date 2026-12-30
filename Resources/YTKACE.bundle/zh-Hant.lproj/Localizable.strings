@@ -1465,3 +1465,5 @@ This requires a YouTube restart to take effect." = "✅ 播放復原功能將於
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "隱藏在留言框中滑動時出現的提問、社群等頁面。即時聊天會保留。";
 "Remove Search Inside This Video" = "移除影片內搜尋";
 "The search box in the video description." = "影片說明中的搜尋框。";
+"Remove Ask in Description" = "移除說明中的提問";
+"The Ask box in the video description, with suggestions like Summarize this video." = "影片說明中的提問框，會顯示「摘要這部影片」等建議。";

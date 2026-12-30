@@ -1465,3 +1465,5 @@ Cần khởi động lại YouTube để có hiệu lực.";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Ẩn trang Hỏi, cộng đồng và các trang khác khi vuốt trong khung bình luận. Trò chuyện trực tiếp vẫn được giữ lại.";
 "Remove Search Inside This Video" = "Xóa tìm kiếm trong video này";
 "The search box in the video description." = "Hộp tìm kiếm trong phần mô tả video.";
+"Remove Ask in Description" = "Xóa Hỏi trong phần mô tả";
+"The Ask box in the video description, with suggestions like Summarize this video." = "Hộp Hỏi trong phần mô tả video, với các gợi ý như tóm tắt video này.";

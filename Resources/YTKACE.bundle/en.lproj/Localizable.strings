@@ -1476,3 +1476,5 @@ This requires a YouTube restart to take effect.";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays.";
 "Remove Search Inside This Video" = "Remove Search Inside This Video";
 "The search box in the video description." = "The search box in the video description.";
+"Remove Ask in Description" = "Remove Ask in Description";
+"The Ask box in the video description, with suggestions like Summarize this video." = "The Ask box in the video description, with suggestions like Summarize this video.";

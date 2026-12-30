@@ -1448,3 +1448,5 @@ This requires a YouTube restart to take effect." = "✅ Los hooks de recuperaci�
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Oculta Preguntar, comunidad y otras páginas a las que puedes deslizar en el cuadro de comentarios. El chat en vivo se mantiene.";
 "Remove Search Inside This Video" = "Quitar la búsqueda en este video";
 "The search box in the video description." = "El cuadro de búsqueda en la descripción del video.";
+"Remove Ask in Description" = "Quitar Preguntar de la descripción";
+"The Ask box in the video description, with suggestions like Summarize this video." = "El cuadro Preguntar en la descripción del video, con sugerencias como resumir este video.";

@@ -1465,3 +1465,5 @@ This requires a YouTube restart to take effect." = "✅ 再生の復帰機能は
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "コメントボックスでスワイプすると表示される質問、コミュニティなどのページを非表示にします。ライブチャットは残ります。";
 "Remove Search Inside This Video" = "この動画内の検索を削除";
 "The search box in the video description." = "動画の説明欄にある検索ボックス。";
+"Remove Ask in Description" = "説明欄の「質問」を削除";
+"The Ask box in the video description, with suggestions like Summarize this video." = "動画の説明欄にある質問ボックス。「この動画を要約」などの候補が表示されます。";

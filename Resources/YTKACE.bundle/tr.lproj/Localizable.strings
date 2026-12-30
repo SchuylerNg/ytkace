@@ -1465,3 +1465,5 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Yorum kutusunda kaydırınca çıkan Sor, topluluk ve diğer sayfaları gizler. Canlı sohbet kalır.";
 "Remove Search Inside This Video" = "Bu videoda aramayı kaldır";
 "The search box in the video description." = "Video açıklamasındaki arama kutusu.";
+"Remove Ask in Description" = "Açıklamadaki Sor kutusunu kaldır";
+"The Ask box in the video description, with suggestions like Summarize this video." = "Video açıklamasındaki Sor kutusu; bu videoyu özetle gibi öneriler gösterir.";

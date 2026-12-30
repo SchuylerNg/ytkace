@@ -40,9 +40,9 @@ MIT License, Copyright (c) 2026 Mark02.
 
 The idea of a search button in the comments header, and how it treats words, quoted phrases and replies, comes from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
 
-## Search inside this video
+## Description boxes
 
-The name YouTube gives the "Search inside this video" box in the description (`lens_section`) comes from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
+The names YouTube gives the "Search inside this video" box (`lens_section`) and the Ask box (`input_composer_button`, `youchat_entrypoint`) in the description come from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
 
 ## visionOS client identifiers
 

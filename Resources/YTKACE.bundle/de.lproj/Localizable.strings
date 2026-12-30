@@ -1465,3 +1465,5 @@ Wird erst nach einem Neustart von YouTube wirksam.";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Blendet „Fragen“, Community und andere Seiten aus, zu denen man im Kommentarfeld wischen kann. Der Livechat bleibt.";
 "Remove Search Inside This Video" = "Suche in diesem Video entfernen";
 "The search box in the video description." = "Das Suchfeld in der Videobeschreibung.";
+"Remove Ask in Description" = "„Fragen“ in der Beschreibung entfernen";
+"The Ask box in the video description, with suggestions like Summarize this video." = "Das Feld „Fragen“ in der Videobeschreibung mit Vorschlägen wie „Dieses Video zusammenfassen“.";

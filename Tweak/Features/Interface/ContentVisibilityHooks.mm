@@ -2746,17 +2746,31 @@ static BOOL YTKACEOnHomeLivePage(id receiver) {
 
 BOOL YTKACEElementUsesTemplate(NSData *entry, NSString *name);
 
-// "Search inside this video" in the description. YouTube calls it the Lens section.
-static NSArray *YTKACEWithoutVideoSearch(NSArray *sections) {
-    if (![sections isKindOfClass:NSArray.class] || sections.count == 0 ||
-        !YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.VideoSearchHidden")) return sections;
-    static NSString *const name = @"lens_section";
+static BOOL YTKACEElementUsesAnyTemplate(NSData *entry, NSArray<NSString *> *names) {
+    for (NSString *name in names) {
+        if (YTKACEElementUsesTemplate(entry, name)) return YES;
+    }
+    return NO;
+}
+
+// Boxes in the video description: "Search inside this video", which YouTube calls the Lens
+// section, and Ask ("Summarize this video"), which comes as either of two elements.
+static NSArray *YTKACEWithoutDescriptionBoxes(id receiver, NSArray *sections) {
+    if (![sections isKindOfClass:NSArray.class] || sections.count == 0) return sections;
+    NSMutableArray<NSString *> *names = [NSMutableArray array];
+    if (YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.VideoSearchHidden")) [names addObject:@"lens_section"];
+    // The Ask elements aren't named after the description, so leave feeds and search alone.
+    if (YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.DescriptionAskHidden") &&
+        YTKACEShortsSurface(receiver) == YTKACEFeedSurfaceUnknown) {
+        [names addObjectsFromArray:@[@"input_composer_button", @"youchat_entrypoint"]];
+    }
+    if (names.count == 0) return sections;
     NSMutableIndexSet *gone = [NSMutableIndexSet indexSet];
     for (NSUInteger index = 0; index < sections.count; index++) {
         id section = sections[index];
         NSData *bytes = YTKACESectionBytes(section);
-        if (!YTKACEBytesContain(bytes, @[name])) continue;
-        if (YTKACEElementUsesTemplate(bytes, name)) {
+        if (!YTKACEBytesContain(bytes, names)) continue;
+        if (YTKACEElementUsesAnyTemplate(bytes, names)) {
             [gone addIndex:index];
             continue;
         }
@@ -2764,9 +2778,9 @@ static NSArray *YTKACEWithoutVideoSearch(NSArray *sections) {
         NSArray *contents = YTKACEFastContents(itemSection);
         NSIndexSet *boxes = [contents indexesOfObjectsPassingTest:
             ^BOOL(id entry, __unused NSUInteger position, __unused BOOL *stop) {
-            return YTKACEElementUsesTemplate(YTKACESectionBytes(entry), name);
+            return YTKACEElementUsesAnyTemplate(YTKACESectionBytes(entry), names);
         }];
-        YTKACEDebugLog(@"feed", @"video search: %lu of %lu entries", (unsigned long)boxes.count, (unsigned long)contents.count);
+        YTKACEDebugLog(@"feed", @"description boxes: %lu of %lu entries", (unsigned long)boxes.count, (unsigned long)contents.count);
         if (boxes.count == 0) continue;
         if (boxes.count == contents.count) {
             [gone addIndex:index];
@@ -2783,7 +2797,7 @@ static NSArray *YTKACEWithoutVideoSearch(NSArray *sections) {
 static NSArray *YTKACEFilteredFeedSections(id receiver, NSArray *sections) {
     YTKACEFeedEnsureFlagObserver();
     NSArray *adFiltered = YTKACEMembersFilteredFeedSections(receiver, YTKACEMixFilteredFeedSections(
-        YTKACEFilterAdSections(YTKACEWithoutVideoSearch(sections))));
+        YTKACEFilterAdSections(YTKACEWithoutDescriptionBoxes(receiver, sections))));
     if ([adFiltered isKindOfClass:NSArray.class] && adFiltered.count != 0 &&
         YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.CommentGuidelinesHidden")) {
         NSIndexSet *guidelines = [adFiltered indexesOfObjectsPassingTest:

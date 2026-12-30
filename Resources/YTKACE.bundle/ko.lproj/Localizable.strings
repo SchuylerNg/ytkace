@@ -1465,3 +1465,5 @@ This requires a YouTube restart to take effect." = "✅ 재생 복구 기능이 
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "댓글 상자에서 스와이프하면 나오는 질문하기, 커뮤니티 등의 페이지를 숨깁니다. 실시간 채팅은 유지됩니다.";
 "Remove Search Inside This Video" = "이 동영상 내 검색 제거";
 "The search box in the video description." = "동영상 설명에 있는 검색창.";
+"Remove Ask in Description" = "설명의 질문하기 제거";
+"The Ask box in the video description, with suggestions like Summarize this video." = "동영상 설명에 있는 질문하기 상자. 이 동영상 요약과 같은 추천이 표시됩니다.";

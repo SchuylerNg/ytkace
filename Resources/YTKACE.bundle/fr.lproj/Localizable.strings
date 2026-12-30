@@ -1465,3 +1465,5 @@ YouTube doit être redémarré pour que cela prenne effet.";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Masque Demander, la communauté et les autres pages accessibles en balayant le cadre des commentaires. Le chat en direct reste.";
 "Remove Search Inside This Video" = "Retirer la recherche dans cette vidéo";
 "The search box in the video description." = "Le champ de recherche dans la description de la vidéo.";
+"Remove Ask in Description" = "Retirer Demander de la description";
+"The Ask box in the video description, with suggestions like Summarize this video." = "Le champ Demander dans la description de la vidéo, avec des suggestions comme résumer cette vidéo.";
