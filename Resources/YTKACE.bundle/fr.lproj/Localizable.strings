@@ -1463,3 +1463,5 @@ YouTube doit être redémarré pour que cela prenne effet.";
 "Couldn't search. Close and reopen the comments." = "Recherche impossible. Fermez puis rouvrez les commentaires.";
 "Remove Other Comment Box Pages" = "Retirer les autres pages du cadre des commentaires";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Masque Demander, la communauté et les autres pages accessibles en balayant le cadre des commentaires. Le chat en direct reste.";
+"Remove Search Inside This Video" = "Retirer la recherche dans cette vidéo";
+"The search box in the video description." = "Le champ de recherche dans la description de la vidéo.";

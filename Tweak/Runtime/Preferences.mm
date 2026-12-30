@@ -125,6 +125,7 @@ void YTKACERegisterDefaults(void) {
         @"YTKACE.Preference.Overlay.ProductsHidden": @NO,
         @"YTKACE.Preference.Overlay.MembershipCardHidden": @NO,
         @"YTKACE.Preference.Overlay.CommentBoxPagesHidden": @NO,
+        @"YTKACE.Preference.Overlay.VideoSearchHidden": @NO,
         @"YTKACE.Preference.Player.HoldSpeedSwipe": @NO,
         @"YTKACE.Preference.Shorts.AutoScrollWaitForComments": @NO,
         @"YTKACE.Preference.Shorts.DownloadHiddenFullscreen": @NO,

@@ -1446,3 +1446,5 @@ This requires a YouTube restart to take effect." = "✅ Przywracanie odtwarzania
 "Couldn't search. Close and reopen the comments." = "Nie udało się wyszukać. Zamknij i ponownie otwórz komentarze.";
 "Remove Other Comment Box Pages" = "Usuń inne strony z pola komentarzy";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Ukrywa Pytaj, społeczność i inne strony, do których można przesunąć w polu komentarzy. Czat na żywo zostaje.";
+"Remove Search Inside This Video" = "Usuń wyszukiwanie w tym filmie";
+"The search box in the video description." = "Pole wyszukiwania w opisie filmu.";

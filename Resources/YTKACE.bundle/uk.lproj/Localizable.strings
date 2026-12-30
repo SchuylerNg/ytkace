@@ -1414,3 +1414,5 @@
 "Couldn't search. Close and reopen the comments." = "Не вдалося виконати пошук. Закрийте й знову відкрийте коментарі.";
 "Remove Other Comment Box Pages" = "Прибрати інші сторінки з блоку коментарів";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Приховує «Запитати», спільноту та інші сторінки, які можна прогорнути в блоці коментарів. Чат наживо залишається.";
+"Remove Search Inside This Video" = "Прибрати пошук у цьому відео";
+"The search box in the video description." = "Поле пошуку в описі відео.";

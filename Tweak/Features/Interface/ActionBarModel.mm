@@ -1187,6 +1187,32 @@ int YTKACEStripCard(std::string &message, int depth, bool inModel, YTKACECardStr
 
 }  // namespace
 
+// Whether a list entry is an element drawn by this template. Only the element's own template counts,
+// so something bigger that has one inside it doesn't match.
+BOOL YTKACEElementUsesTemplate(NSData *entry, NSString *name) {
+    if (entry.length == 0 || name.length == 0) return NO;
+    // Element, new element, type, component, template config, template link, name. The entry can be
+    // the element or what wraps it.
+    static const uint64_t path[] = {153515154, 172660663, 1, 168777401, 3, 172035250, 1};
+    std::string message((const char *)entry.bytes, entry.length);
+    for (size_t i = 0; i < sizeof(path) / sizeof(*path); i++) {
+        std::vector<PBField> fields;
+        if (!PBParse(message, fields)) return NO;
+        const PBField *next = nullptr;
+        for (const PBField &field : fields) {
+            if (field.number == path[i] && field.type == 2) { next = &field; break; }
+        }
+        if (next == nullptr) {
+            if (i == 0) continue;
+            return NO;
+        }
+        std::string inner = next->bytes;
+        message.swap(inner);
+    }
+    const std::string wanted = std::string(name.UTF8String) + ".";
+    return message.compare(0, wanted.size(), wanted) == 0;
+}
+
 static NSData *YTKACEWithoutCardPages(NSData *data) {
     YTKACECardStrip strip;
     strip.membership = YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.MembershipCardHidden");

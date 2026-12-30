@@ -1463,3 +1463,5 @@ This requires a YouTube restart to take effect." = "✅ 播放恢复钩子将在
 "Couldn't search. Close and reopen the comments." = "无法搜索。请关闭评论后重新打开。";
 "Remove Other Comment Box Pages" = "移除评论框中的其他页面";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "隐藏在评论框中滑动时出现的询问、社区等页面。实时聊天会保留。";
+"Remove Search Inside This Video" = "移除视频内搜索";
+"The search box in the video description." = "视频说明中的搜索框。";

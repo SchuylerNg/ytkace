@@ -1463,3 +1463,5 @@ This requires a YouTube restart to take effect." = "✅ Восстановлен
 "Couldn't search. Close and reopen the comments." = "Не удалось выполнить поиск. Закройте и снова откройте комментарии.";
 "Remove Other Comment Box Pages" = "Убрать другие страницы из блока комментариев";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Скрывает «Спросить», сообщество и другие страницы, которые можно пролистать в блоке комментариев. Чат трансляции остаётся.";
+"Remove Search Inside This Video" = "Убрать поиск в этом видео";
+"The search box in the video description." = "Поле поиска в описании видео.";

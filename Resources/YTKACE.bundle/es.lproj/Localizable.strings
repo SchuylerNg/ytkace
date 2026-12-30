@@ -1446,3 +1446,5 @@ This requires a YouTube restart to take effect." = "✅ Los hooks de recuperaci�
 "Couldn't search. Close and reopen the comments." = "No se pudo buscar. Cierra los comentarios y vuelve a abrirlos.";
 "Remove Other Comment Box Pages" = "Quitar otras páginas del cuadro de comentarios";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "Oculta Preguntar, comunidad y otras páginas a las que puedes deslizar en el cuadro de comentarios. El chat en vivo se mantiene.";
+"Remove Search Inside This Video" = "Quitar la búsqueda en este video";
+"The search box in the video description." = "El cuadro de búsqueda en la descripción del video.";

@@ -1463,3 +1463,5 @@ This requires a YouTube restart to take effect." = "✅ 播放復原功能將於
 "Couldn't search. Close and reopen the comments." = "無法搜尋。請關閉留言後再重新開啟。";
 "Remove Other Comment Box Pages" = "移除留言框中的其他頁面";
 "Hide Ask, community and other pages you can swipe to in the comments box. Live chat stays." = "隱藏在留言框中滑動時出現的提問、社群等頁面。即時聊天會保留。";
+"Remove Search Inside This Video" = "移除影片內搜尋";
+"The search box in the video description." = "影片說明中的搜尋框。";
