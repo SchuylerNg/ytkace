@@ -3665,14 +3665,24 @@ static BOOL YTKACEIsSubsChipRow(UIView *view) {
 }
 
 static CGSize YTKACESubsHeaderSize(id receiver, SEL selector, CGSize size) {
-    CGSize result = OriginalSubsHeaderSize == NULL ? CGSizeZero
-        : ((CGSize (*)(id, SEL, CGSize))OriginalSubsHeaderSize)(receiver, selector, size);
+    if (OriginalSubsHeaderSize == NULL) return CGSizeZero;
+    CGSize (*original)(id, SEL, CGSize) = (CGSize (*)(id, SEL, CGSize))OriginalSubsHeaderSize;
+    SEL hideView = NSSelectorFromString(@"hideView:");
+    CGFloat chips = 0.0;
     for (UIView *view in YTKACESubsElementViews(receiver)) {
         if (!YTKACEIsSubsChipRow(view)) continue;
+        // YouTube has already left out the rows it hides itself.
+        if ([receiver respondsToSelector:hideView] &&
+            ((BOOL (*)(id, SEL, id))objc_msgSend)(receiver, hideView, view)) continue;
         CGFloat height = CGRectGetHeight(view.frame);
         if (height <= 0.0) height = [view sizeThatFits:size].height;
-        result.height = MAX(0.0, result.height - height);
+        chips += height;
     }
+    if (chips <= 0.0) return original(receiver, selector, size);
+    // YouTube cuts the height off at the one it's given, which already has no chips in it once
+    // the header is laid out. Take the chips from the full height instead, then cut that off.
+    CGSize result = original(receiver, selector, CGSizeMake(size.width, CGFLOAT_MAX));
+    result.height = MIN(size.height, MAX(0.0, result.height - chips));
     return result;
 }
 
@@ -3693,18 +3703,23 @@ static void YTKACESubsHeaderLayout(id receiver, SEL selector) {
         }
         if (YTKACEIsSubsChipRow(view)) view.hidden = YES;
     }
-    // The rows are laid out from the bottom up; with the chips gone, stack
-    // the rest from the top so the avatars don't end up above the header.
+    // The rows are laid out from the bottom up, hidden ones included; with the chips gone, move
+    // the rest down into their place so the avatars don't end up above the header. They have to
+    // keep following the bottom: scrolling makes the header shorter, which slides them away with
+    // the feed. Held at the top they'd stay over the videos, outside the header, where taps on
+    // them go to the video behind.
     BOOL hiding = NO;
     for (UIView *view in YTKACESubsElementViews(receiver)) hiding = hiding || YTKACEIsSubsChipRow(view);
     if (hiding) {
-        CGFloat y = 0.0;
-        for (UIView *view in YTKACESubsElementViews(receiver)) {
-            if (view.hidden) continue;
+        CGFloat gap = 0.0;
+        for (UIView *view in YTKACESubsElementViews(receiver).reverseObjectEnumerator) {
             CGRect frame = view.frame;
-            frame.origin.y = y;
-            view.frame = frame;
-            y += CGRectGetHeight(frame);
+            if (view.hidden) {
+                gap += CGRectGetHeight(frame);
+            } else if (gap > 0.0) {
+                frame.origin.y += gap;
+                view.frame = frame;
+            }
         }
     }
     if (!found) return;
