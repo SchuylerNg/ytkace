@@ -26,6 +26,7 @@ YTKACE_FILES = \
 	Tweak/Features/SponsorBlock/SponsorHooks.mm \
 	Tweak/Features/SponsorBlock/DeArrow.mm \
 	Tweak/Features/SponsorBlock/SponsorMenu.mm \
+	Tweak/Features/SponsorBlock/SponsorChapters.mm \
 	Tweak/Features/Downloads/StreamResolver.mm \
 	Tweak/Features/Downloads/SABRDownloader.mm \
 	Tweak/Features/Downloads/DirectDownloader.mm \

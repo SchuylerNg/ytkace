@@ -1469,3 +1469,6 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Video açıklamasındaki Sor kutusu; bu videoyu özetle gibi öneriler gösterir.";
 "Remove Link Previews in Description" = "Açıklamadaki bağlantı önizlemelerini kaldır";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Kanalın altındaki resimli bağlantılar, örneğin Patreon veya mağaza. Küçük düğmeler kalır.";
+"Community Chapters" = "Topluluk Bölümleri";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "YouTube'un bölümleri otomatikse veya yoksa SponsorBlock bölümlerini kullanır. İçerik üreticinin bölümleri kalır.";
+"Chapters" = "Bölümler";

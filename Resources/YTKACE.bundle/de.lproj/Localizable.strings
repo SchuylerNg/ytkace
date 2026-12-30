@@ -1469,3 +1469,6 @@ Wird erst nach einem Neustart von YouTube wirksam.";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Das Feld „Fragen“ in der Videobeschreibung mit Vorschlägen wie „Dieses Video zusammenfassen“.";
 "Remove Link Previews in Description" = "Linkvorschauen in der Beschreibung entfernen";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Links mit Bild unter dem Kanal, etwa zu Patreon oder Merch. Die kleinen Tasten bleiben.";
+"Community Chapters" = "Community-Kapitel";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "Nutzt Kapitel von SponsorBlock, wenn die von YouTube automatisch erstellt sind oder fehlen. Kapitel vom Creator bleiben.";
+"Chapters" = "Kapitel";

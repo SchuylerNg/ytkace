@@ -1420,3 +1420,6 @@
 "The Ask box in the video description, with suggestions like Summarize this video." = "Поле «Запитати» в описі відео з підказками на кшталт «Підсумуй це відео».";
 "Remove Link Previews in Description" = "Прибрати попередній перегляд посилань з опису";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Посилання із зображенням під каналом, як-от Patreon чи магазин. Маленькі кнопки залишаються.";
+"Community Chapters" = "Розділи від спільноти";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "Використовувати розділи SponsorBlock, якщо в YouTube вони автоматичні або їх немає. Розділи автора залишаються.";
+"Chapters" = "Розділи";

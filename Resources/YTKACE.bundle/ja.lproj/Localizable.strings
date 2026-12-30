@@ -1469,3 +1469,6 @@ This requires a YouTube restart to take effect." = "✅ 再生の復帰機能は
 "The Ask box in the video description, with suggestions like Summarize this video." = "動画の説明欄にある質問ボックス。「この動画を要約」などの候補が表示されます。";
 "Remove Link Previews in Description" = "説明欄のリンクプレビューを削除";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "チャンネルの下に表示される画像付きリンク（Patreon やグッズなど）。小さなボタンは残ります。";
+"Community Chapters" = "コミュニティのチャプター";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "YouTube のチャプターが自動生成か、ない場合に SponsorBlock のチャプターを使います。投稿者が付けたチャプターはそのまま残ります。";
+"Chapters" = "チャプター";

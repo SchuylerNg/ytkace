@@ -1469,3 +1469,6 @@ YouTube doit être redémarré pour que cela prenne effet.";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Le champ Demander dans la description de la vidéo, avec des suggestions comme résumer cette vidéo.";
 "Remove Link Previews in Description" = "Retirer les aperçus de liens de la description";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Les liens avec image sous la chaîne, comme Patreon ou la boutique. Les petits boutons restent.";
+"Community Chapters" = "Chapitres de la communauté";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "Utilise les chapitres de SponsorBlock quand ceux de YouTube sont automatiques ou absents. Ceux du créateur restent.";
+"Chapters" = "Chapitres";

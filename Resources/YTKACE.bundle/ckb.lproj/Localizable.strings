@@ -1469,3 +1469,6 @@ This requires a YouTube restart to take effect." = "✅ چاککەرەکانی �
 "The Ask box in the video description, with suggestions like Summarize this video." = "سندوقی پرسیار لە وەسفی ڤیدیۆکەدا، لەگەڵ پێشنیاری وەک پوختەکردنی ئەم ڤیدیۆیە.";
 "Remove Link Previews in Description" = "لابردنی پێشبینینی بەستەرەکان لە وەسفدا";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "بەستەرە وێنەدارەکانی ژێر کەناڵ، وەک Patreon یان فرۆشگا. دوگمە بچووکەکان دەمێننەوە.";
+"Community Chapters" = "بەشەکانی کۆمەڵگە";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "بەشەکانی SponsorBlock بەکاربهێنە کاتێک بەشەکانی YouTube خۆکارن یان بوونیان نییە. بەشەکانی دروستکەر دەمێننەوە.";
+"Chapters" = "بەشەکان";

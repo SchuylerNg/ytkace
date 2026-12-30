@@ -37,6 +37,7 @@ static void YTKACEInstallModules(void) {
     YTKACEInstallFullscreenHooks();
     YTKACEInstallPreviousNextSeekHooks();
     YTKACEInstallSponsorMenu();
+    YTKACEInstallSponsorChapters();
     YTKACEInstallLinkCleaningHooks();
     YTKACEInstallHapticHooks();
     YTKACEInstallAutoplayHooks();

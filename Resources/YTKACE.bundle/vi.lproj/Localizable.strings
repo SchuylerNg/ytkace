@@ -1469,3 +1469,6 @@ Cần khởi động lại YouTube để có hiệu lực.";
 "The Ask box in the video description, with suggestions like Summarize this video." = "Hộp Hỏi trong phần mô tả video, với các gợi ý như tóm tắt video này.";
 "Remove Link Previews in Description" = "Xóa bản xem trước liên kết trong phần mô tả";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Các liên kết có hình ảnh bên dưới kênh, như Patreon hoặc cửa hàng. Các nút nhỏ vẫn được giữ lại.";
+"Community Chapters" = "Chương của cộng đồng";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "Dùng chương của SponsorBlock khi chương của YouTube là tự động hoặc không có. Chương do nhà sáng tạo viết vẫn giữ nguyên.";
+"Chapters" = "Chương";

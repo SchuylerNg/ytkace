@@ -1452,3 +1452,6 @@ This requires a YouTube restart to take effect." = "✅ Los hooks de recuperaci�
 "The Ask box in the video description, with suggestions like Summarize this video." = "El cuadro Preguntar en la descripción del video, con sugerencias como resumir este video.";
 "Remove Link Previews in Description" = "Quitar vistas previas de enlaces de la descripción";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Enlaces con imagen debajo del canal, como Patreon o la tienda. Los botones pequeños se mantienen.";
+"Community Chapters" = "Capítulos de la comunidad";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "Usa los capítulos de SponsorBlock cuando los de YouTube son automáticos o no hay. Los del creador se mantienen.";
+"Chapters" = "Capítulos";

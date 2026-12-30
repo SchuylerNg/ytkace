@@ -6,7 +6,7 @@
 | --- | --- |
 | Core | Always-on local runtime and legacy preference-key migration |
 | Ads | Player ads, slots, placements, ad parameters, playback ad state, and companion ads |
-| SponsorBlock | Segment lookup, timeline markers, automatic skip, Ask mode, skipped HUD, sound, and haptic feedback |
+| SponsorBlock | Segment lookup, timeline markers, community chapters, automatic skip, Ask mode, skipped HUD, sound, and haptic feedback |
 | Downloads | SABR adaptive video/audio downloading, FFmpeg MP4 remuxing, Shorts downloading, library, custom AVPlayer player, mini-player, share, delete, import, backup, restore, sorting, and layouts |
 | Playback | Background playback, PiP, native-visibility overlay controls, loop, speed, default playback speed, sleep timer, and custom double-tap duration |
 | Appearance | OLED theme and Premium logo |

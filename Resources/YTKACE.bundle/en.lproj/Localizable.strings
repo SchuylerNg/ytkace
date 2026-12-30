@@ -1480,3 +1480,6 @@ This requires a YouTube restart to take effect.";
 "The Ask box in the video description, with suggestions like Summarize this video." = "The Ask box in the video description, with suggestions like Summarize this video.";
 "Remove Link Previews in Description" = "Remove Link Previews in Description";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Links with a picture under the channel, like Patreon or merch. The small buttons stay.";
+"Community Chapters" = "Community Chapters";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay.";
+"Chapters" = "Chapters";

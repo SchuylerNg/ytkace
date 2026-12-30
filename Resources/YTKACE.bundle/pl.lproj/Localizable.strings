@@ -1452,3 +1452,6 @@ This requires a YouTube restart to take effect." = "✅ Przywracanie odtwarzania
 "The Ask box in the video description, with suggestions like Summarize this video." = "Pole Pytaj w opisie filmu z sugestiami, takimi jak podsumowanie tego filmu.";
 "Remove Link Previews in Description" = "Usuń podglądy linków z opisu";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "Linki z obrazkiem pod kanałem, na przykład do Patreona lub sklepu. Małe przyciski zostają.";
+"Community Chapters" = "Rozdziały społeczności";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "Używa rozdziałów z SponsorBlock, gdy te z YouTube są automatyczne lub ich brakuje. Rozdziały twórcy pozostają.";
+"Chapters" = "Rozdziały";

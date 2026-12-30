@@ -1469,3 +1469,6 @@ This requires a YouTube restart to take effect." = "✅ 播放復原功能將於
 "The Ask box in the video description, with suggestions like Summarize this video." = "影片說明中的提問框，會顯示「摘要這部影片」等建議。";
 "Remove Link Previews in Description" = "移除說明中的連結預覽";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "頻道下方附圖片的連結，例如 Patreon 或周邊商店。小按鈕會保留。";
+"Community Chapters" = "社群章節";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "當 YouTube 的章節是自動產生或沒有章節時，使用 SponsorBlock 的章節。創作者加入的章節會保留。";
+"Chapters" = "章節";

@@ -1469,3 +1469,6 @@ This requires a YouTube restart to take effect." = "✅ سيتم تثبيت آل
 "The Ask box in the video description, with suggestions like Summarize this video." = "مربع «اسأل» في وصف الفيديو، مع اقتراحات مثل تلخيص هذا الفيديو.";
 "Remove Link Previews in Description" = "إزالة معاينات الروابط من الوصف";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "الروابط المصحوبة بصورة أسفل القناة، مثل Patreon أو المتجر. تبقى الأزرار الصغيرة.";
+"Community Chapters" = "فصول المجتمع";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "استخدام فصول SponsorBlock عندما تكون فصول YouTube تلقائية أو غير موجودة. تبقى الفصول التي أضافها صانع المحتوى.";
+"Chapters" = "الفصول";

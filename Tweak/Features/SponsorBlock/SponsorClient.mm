@@ -20,6 +20,11 @@ static NSString *YTKACESponsorHashPrefix(NSString *videoID) {
     return [NSString stringWithFormat:@"%02x%02x", digest[0], digest[1]];
 }
 
+static NSString *YTKACESponsorJSON(NSArray<NSString *> *values) {
+    NSData *data = [NSJSONSerialization dataWithJSONObject:values options:0 error:nil];
+    return data == nil ? @"[]" : [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+}
+
 @implementation YTKACESponsorClient
 
 + (instancetype)sharedClient {
@@ -74,93 +79,45 @@ static NSString *YTKACESponsorHashPrefix(NSString *videoID) {
         return;
     }
 
-    const BOOL privately = YTKACEFeatureEnabled(YTKACESponsorPrivateKey);
-    NSString *address = @"https://sponsor.ajay.app/api/skipSegments";
-    if (privately) address = [address stringByAppendingFormat:@"/%@", YTKACESponsorHashPrefix(videoID)];
-    NSURLComponents *components = [NSURLComponents componentsWithString:address];
-    NSData *categoryData = [NSJSONSerialization dataWithJSONObject:categories
-                                                            options:0 error:nil];
-    NSString *categoryJSON = categoryData == nil ? @"[]" :
-        [[NSString alloc] initWithData:categoryData encoding:NSUTF8StringEncoding];
-    NSArray<NSURLQueryItem *> *query = @[
-        [NSURLQueryItem queryItemWithName:@"categories" value:categoryJSON],
-        // Mute segments and whole-video labels come back too, not only skips.
-        [NSURLQueryItem queryItemWithName:@"actionTypes" value:@"[\"skip\",\"mute\",\"full\"]"]
-    ];
-    if (!privately) {
-        query = [@[[NSURLQueryItem queryItemWithName:@"videoID" value:videoID]] arrayByAddingObjectsFromArray:query];
-    }
-    components.queryItems = query;
-    NSURL *url = components.URL;
-    if (url == nil) {
-        completion(@[]);
-        return;
-    }
-
-    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
-    request.HTTPMethod = @"GET";
-    [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
-
     __weak YTKACESponsorClient *weakSelf = self;
-    NSURLSessionDataTask *task =
-        [self.session dataTaskWithRequest:request
-                       completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+    // Mute segments and whole-video labels come back too, not only skips.
+    [self itemsForVideoID:videoID categories:categories actionTypes:@[@"skip", @"mute", @"full"]
+               completion:^(NSArray *items) {
         NSMutableArray<NSDictionary<NSString *, id> *> *segments =
             [NSMutableArray array];
-        NSHTTPURLResponse *http =
-            [response isKindOfClass:NSHTTPURLResponse.class]
-                ? (NSHTTPURLResponse *)response
-                : nil;
-
-        if (error == nil && http.statusCode == 200 && data.length <= 1024 * 1024) {
-            id json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
-            NSArray *videoSegments = !privately && [json isKindOfClass:NSArray.class] ? json : nil;
-            if (privately && [json isKindOfClass:NSArray.class]) {
-                for (id entry in (NSArray *)json) {
-                    if ([entry isKindOfClass:NSDictionary.class] &&
-                        [entry[@"videoID"] isEqual:videoID] &&
-                        [entry[@"segments"] isKindOfClass:NSArray.class]) {
-                        videoSegments = entry[@"segments"];
-                        break;
-                    }
-                }
+        for (id item in items) {
+            if (![item isKindOfClass:NSDictionary.class]) {
+                continue;
             }
-            if (videoSegments != nil) {
-                for (id item in videoSegments) {
-                    if (![item isKindOfClass:NSDictionary.class]) {
-                        continue;
-                    }
-                    id category = item[@"category"];
-                    id values = item[@"segment"];
-                    id actionType = item[@"actionType"];
-                    NSString *action = [actionType isKindOfClass:NSString.class] ? actionType : @"skip";
-                    if (![category isKindOfClass:NSString.class] ||
-                        ![categories containsObject:category] ||
-                        ![@[@"skip", @"mute", @"full"] containsObject:action] ||
-                        ![values isKindOfClass:NSArray.class] ||
-                        [values count] != 2) {
-                        continue;
-                    }
-                    id startValue = values[0];
-                    id endValue = values[1];
-                    if (![startValue isKindOfClass:NSNumber.class] ||
-                        ![endValue isKindOfClass:NSNumber.class]) {
-                        continue;
-                    }
-                    double start = [startValue doubleValue];
-                    double end = [endValue doubleValue];
-                    // A whole-video label has no span of its own.
-                    BOOL full = [action isEqualToString:@"full"];
-                    if (!isfinite(start) || !isfinite(end) || start < 0.0 || (!full && end <= start)) {
-                        continue;
-                    }
-                    if (full) start = end = 0.0;
-                    id uuid = item[@"UUID"];
-                    [segments addObject:@{@"start": @(start), @"end": @(end),
-                                          @"category": category, @"action": action,
-                                          @"uuid": [uuid isKindOfClass:NSString.class] ? uuid : @""}];
-                }
+            id category = item[@"category"];
+            id values = item[@"segment"];
+            id actionType = item[@"actionType"];
+            NSString *action = [actionType isKindOfClass:NSString.class] ? actionType : @"skip";
+            if (![category isKindOfClass:NSString.class] ||
+                ![categories containsObject:category] ||
+                ![@[@"skip", @"mute", @"full"] containsObject:action] ||
+                ![values isKindOfClass:NSArray.class] ||
+                [values count] != 2) {
+                continue;
             }
+            id startValue = values[0];
+            id endValue = values[1];
+            if (![startValue isKindOfClass:NSNumber.class] ||
+                ![endValue isKindOfClass:NSNumber.class]) {
+                continue;
+            }
+            double start = [startValue doubleValue];
+            double end = [endValue doubleValue];
+            // A whole-video label has no span of its own.
+            BOOL full = [action isEqualToString:@"full"];
+            if (!isfinite(start) || !isfinite(end) || start < 0.0 || (!full && end <= start)) {
+                continue;
+            }
+            if (full) start = end = 0.0;
+            id uuid = item[@"UUID"];
+            [segments addObject:@{@"start": @(start), @"end": @(end),
+                                  @"category": category, @"action": action,
+                                  @"uuid": [uuid isKindOfClass:NSString.class] ? uuid : @""}];
         }
 
         NSArray *result = [segments sortedArrayUsingComparator:
@@ -173,6 +130,97 @@ static NSString *YTKACESponsorHashPrefix(NSString *videoID) {
         dispatch_async(dispatch_get_main_queue(), ^{
             completion(result);
         });
+    }];
+}
+
+- (void)chaptersForVideoID:(NSString *)videoID
+                completion:(void (^)(NSArray<NSDictionary<NSString *, id> *> *_Nullable chapters))completion {
+    NSString *cacheKey = [videoID stringByAppendingString:@"|chapters"];
+    NSArray *cached = [self.cache objectForKey:cacheKey];
+    if (cached != nil) {
+        completion(cached);
+        return;
+    }
+    __weak YTKACESponsorClient *weakSelf = self;
+    [self itemsForVideoID:videoID categories:@[@"chapter"] actionTypes:@[@"chapter"]
+               completion:^(NSArray *items) {
+        NSMutableArray<NSDictionary<NSString *, id> *> *chapters = items == nil ? nil : [NSMutableArray array];
+        for (id item in items) {
+            if (![item isKindOfClass:NSDictionary.class] || ![item[@"actionType"] isEqual:@"chapter"]) continue;
+            NSArray *values = item[@"segment"];
+            NSString *title = item[@"description"];
+            id duration = item[@"videoDuration"];
+            if (![values isKindOfClass:NSArray.class] || values.count != 2 ||
+                ![values[0] isKindOfClass:NSNumber.class] || ![values[1] isKindOfClass:NSNumber.class] ||
+                ![title isKindOfClass:NSString.class]) continue;
+            title = [title stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+            const double start = [values[0] doubleValue];
+            const double end = [values[1] doubleValue];
+            if (title.length == 0 || !isfinite(start) || !isfinite(end) || start < 0.0 || end <= start) continue;
+            [chapters addObject:@{@"start": @(start), @"end": @(end), @"title": title,
+                                  @"duration": [duration isKindOfClass:NSNumber.class] ? duration : @0}];
+        }
+        if (chapters != nil) [weakSelf.cache setObject:[chapters copy] forKey:cacheKey];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            completion(chapters);
+        });
+    }];
+}
+
+// What the server has for this video, on a background queue: empty when it has
+// nothing, nil when the request failed.
+- (void)itemsForVideoID:(NSString *)videoID
+             categories:(NSArray<NSString *> *)categories
+            actionTypes:(NSArray<NSString *> *)actionTypes
+             completion:(void (^)(NSArray *_Nullable items))completion {
+    const BOOL privately = YTKACEFeatureEnabled(YTKACESponsorPrivateKey);
+    NSString *address = @"https://sponsor.ajay.app/api/skipSegments";
+    if (privately) address = [address stringByAppendingFormat:@"/%@", YTKACESponsorHashPrefix(videoID)];
+    NSURLComponents *components = [NSURLComponents componentsWithString:address];
+    NSArray<NSURLQueryItem *> *query = @[
+        [NSURLQueryItem queryItemWithName:@"categories" value:YTKACESponsorJSON(categories)],
+        [NSURLQueryItem queryItemWithName:@"actionTypes" value:YTKACESponsorJSON(actionTypes)]
+    ];
+    if (!privately) {
+        query = [@[[NSURLQueryItem queryItemWithName:@"videoID" value:videoID]] arrayByAddingObjectsFromArray:query];
+    }
+    components.queryItems = query;
+    NSURL *url = components.URL;
+    if (url == nil) {
+        completion(nil);
+        return;
+    }
+
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+    request.HTTPMethod = @"GET";
+    [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
+
+    NSURLSessionDataTask *task =
+        [self.session dataTaskWithRequest:request
+                       completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+        NSHTTPURLResponse *http =
+            [response isKindOfClass:NSHTTPURLResponse.class]
+                ? (NSHTTPURLResponse *)response
+                : nil;
+
+        // 404 is the server's "nothing for this video".
+        NSArray *videoSegments = error == nil && http.statusCode == 404 ? @[] : nil;
+        if (error == nil && http.statusCode == 200 && data.length <= 1024 * 1024) {
+            id json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+            if (!privately && [json isKindOfClass:NSArray.class]) videoSegments = json;
+            if (privately && [json isKindOfClass:NSArray.class]) {
+                videoSegments = @[];
+                for (id entry in (NSArray *)json) {
+                    if ([entry isKindOfClass:NSDictionary.class] &&
+                        [entry[@"videoID"] isEqual:videoID] &&
+                        [entry[@"segments"] isKindOfClass:NSArray.class]) {
+                        videoSegments = entry[@"segments"];
+                        break;
+                    }
+                }
+            }
+        }
+        completion(videoSegments);
     }];
     [task resume];
 }

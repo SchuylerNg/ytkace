@@ -46,6 +46,7 @@ void YTKACEInstallFullscreenHooks(void);
 void YTKACEInstallPreviousNextSeekHooks(void);
 NSInteger YTKACEPreviousNextSeekSeconds(void);
 void YTKACEInstallSponsorMenu(void);
+void YTKACEInstallSponsorChapters(void);
 void YTKACEInstallLinkCleaningHooks(void);
 void YTKACEInstallHapticHooks(void);
 void YTKACEInstallAutoplayHooks(void);

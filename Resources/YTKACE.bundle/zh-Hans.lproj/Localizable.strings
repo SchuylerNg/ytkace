@@ -1469,3 +1469,6 @@ This requires a YouTube restart to take effect." = "✅ 播放恢复钩子将在
 "The Ask box in the video description, with suggestions like Summarize this video." = "视频说明中的询问框，会显示“总结此视频”等建议。";
 "Remove Link Previews in Description" = "移除说明中的链接预览";
 "Links with a picture under the channel, like Patreon or merch. The small buttons stay." = "频道下方带图片的链接，例如 Patreon 或周边商店。小按钮会保留。";
+"Community Chapters" = "社区章节";
+"Use SponsorBlock's chapters when YouTube's are automatic or missing. Chapters by the creator stay." = "当 YouTube 的章节是自动生成或没有章节时，使用 SponsorBlock 的章节。创作者添加的章节会保留。";
+"Chapters" = "章节";
