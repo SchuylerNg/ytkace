@@ -23,15 +23,22 @@ static BOOL YTKACEReelBool(id object, NSString *name) {
     return [object respondsToSelector:selector] && ((BOOL (*)(id, SEL))objc_msgSend)(object, selector);
 }
 
+// The Shorts endpoint's field number on a command. It's found by number because YouTube doesn't
+// register its extensions by name, so +[YTIReelWatchEndpoint reelWatchEndpoint] doesn't exist.
+static const unsigned int YTKACEReelEndpointField = 139608561;
+
 static id YTKACEReelEndpoint(id command) {
-    id extension = YTKACEReelObject(NSClassFromString(@"YTIReelWatchEndpoint"), @"reelWatchEndpoint");
-    SEL has = NSSelectorFromString(@"hasExtension:");
+    id extensions = YTKACEReelObject(command, @"extensionsCurrentlySet");
+    SEL number = NSSelectorFromString(@"fieldNumber");
     SEL get = NSSelectorFromString(@"getExtension:");
-    if (extension == nil || ![command respondsToSelector:has] || ![command respondsToSelector:get] ||
-        !((BOOL (*)(id, SEL, id))objc_msgSend)(command, has, extension)) {
-        return nil;
+    if (![extensions isKindOfClass:NSArray.class] || ![command respondsToSelector:get]) return nil;
+    for (id extension in extensions) {
+        if ([extension respondsToSelector:number] &&
+            ((unsigned int (*)(id, SEL))objc_msgSend)(extension, number) == YTKACEReelEndpointField) {
+            return ((id (*)(id, SEL, id))objc_msgSend)(command, get, extension);
+        }
     }
-    return ((id (*)(id, SEL, id))objc_msgSend)(command, get, extension);
+    return nil;
 }
 
 static NSString *YTKACEReelVideoID(id endpoint) {
@@ -49,11 +56,11 @@ static BOOL YTKACEReelIsPlainShort(id endpoint) {
         !YTKACEReelBool(endpoint, @"hasResumeToShortsConfig");
 }
 
-// The Shorts tab keeps the Shorts player, both when it's opened and for anything tapped in it.
+// The Shorts tab keeps the Shorts player, and so does anything tapped in that player. A channel
+// opened from there covers it, so its Shorts open in the normal player like everywhere else.
 static BOOL YTKACEReelBelongsToTab(id receiver, id event, NSString *videoID) {
+    if (YTKACEShortsPlayerOnScreen()) return YES;
     id pivot = YTKACEReelObject(YTKACEReelObject(receiver, @"appViewController"), @"pivotBarViewController");
-    id selected = YTKACEReelObject(pivot, @"selectedPivotIdentifier");
-    if ([selected isKindOfClass:NSString.class] && [selected isEqualToString:@"FEshorts"]) return YES;
     // The tab's own command can carry the first Short to play.
     id items = YTKACEReelObject(YTKACEReelObject(pivot, @"renderer"), @"itemsArray");
     if ([items isKindOfClass:NSArray.class]) {
@@ -73,8 +80,10 @@ static BOOL YTKACEReelBelongsToTab(id receiver, id event, NSString *videoID) {
 static id YTKACEWatchCommandForShort(id receiver, id command, id event) {
     id endpoint = YTKACEReelEndpoint(command);
     NSString *videoID = YTKACEReelVideoID(endpoint);
+    if (endpoint == nil) return nil;
     if (videoID == nil || !YTKACEReelIsPlainShort(endpoint) ||
         YTKACEReelBelongsToTab(receiver, event, videoID)) {
+        YTKACEDebugLog(@"shorts", @"keeping the Shorts player for %@", videoID ?: @"no video");
         return nil;
     }
     Class commandClass = NSClassFromString(@"YTICommand");

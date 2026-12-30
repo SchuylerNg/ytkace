@@ -2341,6 +2341,11 @@ static NSString *YTKACEPivotItemIdentifier(UIView *item);
 // selected; the bar should still look and behave as it does on that tab.
 static __weak UIViewController *YTKACEVisibleReelRoot;
 
+BOOL YTKACEShortsPlayerOnScreen(void) {
+    UIViewController *reel = YTKACEVisibleReelRoot;
+    return reel.isViewLoaded && reel.view.window != nil;
+}
+
 static BOOL YTKACEShortsOnScreen(UIView *bar) {
     UIViewController *reel = YTKACEVisibleReelRoot;
     if (reel.isViewLoaded && reel.view.window != nil && reel.view.window == bar.window) return YES;

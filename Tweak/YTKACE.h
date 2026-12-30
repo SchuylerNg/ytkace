@@ -99,6 +99,7 @@ BOOL YTKACEShortsPivotShowBlocked(void);
 void YTKACESetShortsNewFullscreen(UIView *_Nullable container, BOOL fullscreen);
 BOOL YTKACEShortsLimitReached(void);
 BOOL YTKACEPlayerIsShorts(id player);
+BOOL YTKACEShortsPlayerOnScreen(void);
 NSInteger YTKACERealUserInterfaceIdiom(void);
 void YTKACEInstallProgressBarHooks(void);
 void YTKACEApplyProgressStyleToBar(UIView *bar);
