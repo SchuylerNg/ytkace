@@ -598,6 +598,9 @@ static NSString * const YTKACESeekThumbnailKey = @"Player.SeekThumbnailPreview";
 static IMP OriginalBigBoardsEnabled;
 static IMP OriginalCanShowBigBoards;
 static IMP OriginalScrubToPoint;
+static IMP OriginalStoryboardLayout;
+static IMP OriginalStartScrubbing;
+static IMP OriginalSetStoryboardFrame;
 
 static BOOL YTKACEFlag(id object, NSString *name) {
     SEL selector = NSSelectorFromString(name);
@@ -618,21 +621,178 @@ static BOOL YTKACECanShowBigBoards(id receiver, SEL selector) {
     return ((BOOL (*)(id, SEL))OriginalCanShowBigBoards)(receiver, selector);
 }
 
-static void YTKACEScrubToPoint(UIView *receiver, SEL selector, CGPoint point, double time) {
-    ((void (*)(id, SEL, CGPoint, double))OriginalScrubToPoint)(receiver, selector, point, time);
-    if (!YTKACEOn(YTKACESeekThumbnailKey)) return;
-    UIView *preview = YTKACEGet(receiver, @"storyboardFrameView");
-    if (![preview isKindOfClass:UIView.class] || preview.hidden || preview.superview == nil) return;
+static UIView *YTKACESeekPreview(UIView *bar) {
+    if (!YTKACEOn(YTKACESeekThumbnailKey)) return nil;
+    UIView *preview = YTKACEGet(bar, @"storyboardFrameView");
+    return [preview isKindOfClass:UIView.class] && preview.superview != nil ? preview : nil;
+}
+
+// YouTube only has a wide and an upright preview, and picks by a flag that can still describe the
+// previous video, which leaves the frame between black bars. Shorts choose their own shape.
+static BOOL YTKACESeekPreviewFitsFrame(UIView *bar) {
+    return !YTKACEFlag(bar, @"forceVerticalStoryboards");
+}
+
+static const void *YTKACESeekRatioKey = &YTKACESeekRatioKey;
+static const CGFloat YTKACEWideRatio = 16.0 / 9.0;
+
+// Width over height of the playing video, or 0 when unknown.
+static CGFloat YTKACESeekVideoRatio(UIView *bar) {
+    BOOL upright = NO;
+    for (UIResponder *responder = bar.superview; responder != nil; responder = responder.nextResponder) {
+        if (![responder respondsToSelector:NSSelectorFromString(@"isCurrentVideoVertical")]) continue;
+        upright = YTKACEFlag(responder, @"isCurrentVideoVertical");
+        break;
+    }
+    // YouTube keeps the ratio here for its own large preview, and stores 9:16 when it has none.
+    id board = YTKACEGet(bar.superview, @"bigBoardOverlayView");
+    SEL getter = NSSelectorFromString(@"aspectRatio");
+    const CGFloat ratio = [board respondsToSelector:getter]
+        ? ((double (*)(id, SEL))objc_msgSend)(board, getter) : 0.0;
+    if (upright) return ratio > 0.0 && ratio < 1.0 ? ratio : 9.0 / 16.0;
+    return ratio >= 1.0 ? ratio : 0.0;
+}
+
+// Until the sharp frames load, and for videos without any, YouTube shows tiny ones that are always
+// 16:9 and have black bars in the picture for every other shape. Cuts those off.
+static void YTKACETrimSeekFrame(UIView *bar, UIImageView *imageView, UIView *preview) {
+    UIImage *image = imageView.image;
+    const CGFloat width = CGImageGetWidth(image.CGImage), height = CGImageGetHeight(image.CGImage);
+    if (width <= 0.0 || height <= 0.0) return;
+    CGFloat ratio = width / height;
+    const CGFloat video = YTKACESeekVideoRatio(bar);
+    if (fabs(ratio - YTKACEWideRatio) < 0.02 && video > 0.0 && fabs(video - YTKACEWideRatio) > 0.05) {
+        const CGFloat x = video < ratio ? ceil((width - height * video) / 2.0) : 0.0;
+        const CGFloat y = video > ratio ? ceil((height - width / video) / 2.0) : 0.0;
+        CGImageRef trimmed = CGImageCreateWithImageInRect(image.CGImage,
+            CGRectMake(x, y, width - 2.0 * x, height - 2.0 * y));
+        if (trimmed != NULL) {
+            imageView.image = [UIImage imageWithCGImage:trimmed];
+            CGImageRelease(trimmed);
+            ratio = video;
+        }
+    }
+    imageView.contentMode = UIViewContentModeScaleAspectFill;
+    objc_setAssociatedObject(preview, YTKACESeekRatioKey, @(ratio), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+// Gives the preview the shape of its frame, keeping its bottom edge where it is.
+static void YTKACESizeSeekPreview(UIView *bar, UIView *preview) {
+    const CGFloat ratio = [objc_getAssociatedObject(preview, YTKACESeekRatioKey) doubleValue];
+    if (ratio <= 0.0 || !YTKACESeekPreviewFitsFrame(bar)) return;
+    // 160 by 90 and 90 by 160 are YouTube's own sizes. The latter is too tall for a small player.
+    CGFloat height = MIN(160.0 / MAX(ratio, 1.0), 120.0 / MIN(ratio, 1.0));
+    if (CGRectGetHeight(bar.superview.bounds) <= 320.0) height = MIN(height, 120.0);
+    const CGSize size = CGSizeMake(round(height * ratio), round(height));
+    const CGSize old = preview.bounds.size;
+    if (CGSizeEqualToSize(size, old)) return;
+    preview.bounds = CGRectMake(0.0, 0.0, size.width, size.height);
+    preview.center = CGPointMake(preview.center.x, preview.center.y - (size.height - old.height) / 2.0);
+}
+
+static const void *YTKACESeekTimeRaisedKey = &YTKACESeekTimeRaisedKey;
+
+static BOOL YTKACESeekViewIsVisible(UIView *view, UIView *bar) {
+    for (UIView *current = view; current != nil; current = current.superview) {
+        if (current == bar) return YES;
+        if (current.hidden || current.alpha < 0.01) return NO;
+    }
+    return NO;
+}
+
+// The bar is shorter when the phone is upright, which leaves the captions lower than the time.
+// Moves the time down to just above the scrubber dot, so the preview can reach the captions.
+static void YTKACELowerSeekTime(UIView *bar, UIView *pill) {
+    // Going back up once is enough. Otherwise it would jump at every other chapter.
+    if (objc_getAssociatedObject(pill, YTKACESeekTimeRaisedKey) != nil) return;
+    UIView *dot = YTKACEGet(YTKACEGet(bar, @"scrubberDotDecorationController"), @"scrubberDot");
+    if (![dot isKindOfClass:UIView.class] || dot.superview == nil || pill.superview == nil) return;
+    const CGFloat dotY = [dot.superview convertPoint:dot.center toView:pill.superview].y;
+    const CGFloat drop = dotY - 12.0 - CGRectGetMaxY(pill.frame);
+    // More than this is not the layout this is meant for.
+    if (drop <= 0.0 || drop > 24.0) return;
+    const CGRect lowered = CGRectOffset(pill.frame, 0.0, drop);
+    // A long chapter title can make it wide enough to reach these.
+    for (NSString *name in @[@"timestampGestureView", @"enterExitFullscreenButton"]) {
+        UIView *neighbor = YTKACEGet(bar, name);
+        if (![neighbor isKindOfClass:UIView.class] || !YTKACESeekViewIsVisible(neighbor, bar)) continue;
+        const CGRect frame = [neighbor convertRect:neighbor.bounds toView:pill.superview];
+        if (!CGRectIntersectsRect(CGRectInset(lowered, -8.0, 0.0), frame)) continue;
+        objc_setAssociatedObject(pill, YTKACESeekTimeRaisedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        return;
+    }
+    pill.center = CGPointMake(pill.center.x, pill.center.y + drop);
+}
+
+static void YTKACEPlaceSeekPreview(UIView *bar, UIView *preview) {
     preview.layer.cornerRadius = 8.0;
     preview.layer.cornerCurve = kCACornerCurveContinuous;
     preview.clipsToBounds = YES;
-    // YouTube has just placed both. The time pill stays in the middle, so the preview would
-    // slide under it there; keep the preview above it.
+    CGPoint center = preview.center;
+    const BOOL fits = YTKACESeekPreviewFitsFrame(bar);
+    const CGSize player = bar.superview.bounds.size;
+    const BOOL sideways = player.width > player.height && player.height > 320.0;
+    if (fits) {
+        // The same side margin YouTube uses, for when the width has just changed.
+        const CGFloat inset = CGRectGetWidth(preview.bounds) / 2.0 + 16.0;
+        center.x = MAX(inset, MIN(center.x, CGRectGetWidth(bar.bounds) - inset));
+    }
+    UIView *pill = YTKACEGet(bar, @"watchScrubbedTimestampView");
+    if ([pill isKindOfClass:UIView.class] && !CGRectIsEmpty(pill.bounds)) {
+        if (fits && !sideways) YTKACELowerSeekTime(bar, pill);
+        const CGRect pillFrame = [pill convertRect:pill.bounds toView:preview.superview];
+        const CGFloat gap = fits && !sideways ? 4.0 : 8.0;
+        const CGFloat lowest = CGRectGetMinY(pillFrame) - gap - CGRectGetHeight(preview.bounds) / 2.0;
+        // Rest right above the time, over the captions, to stay clear of the middle of the video.
+        // The Shorts player keeps its own place, unless the preview would slide under the time.
+        if (fits) center.y = lowest;
+        else if (!pill.hidden) center.y = MIN(center.y, lowest);
+    }
+    preview.center = center;
+}
+
+static void YTKACEScrubToPoint(UIView *receiver, SEL selector, CGPoint point, double time) {
+    UIView *preview = YTKACESeekPreview(receiver);
+    // First, because YouTube places the preview by its size.
+    if (preview != nil) YTKACESizeSeekPreview(receiver, preview);
+    ((void (*)(id, SEL, CGPoint, double))OriginalScrubToPoint)(receiver, selector, point, time);
+    if (preview != nil && !preview.hidden) YTKACEPlaceSeekPreview(receiver, preview);
+}
+
+static void YTKACEStartScrubbing(UIView *receiver, SEL selector) {
     UIView *pill = YTKACEGet(receiver, @"watchScrubbedTimestampView");
-    if (![pill isKindOfClass:UIView.class] || pill.hidden || CGRectIsEmpty(pill.bounds)) return;
-    const CGRect pillFrame = [pill convertRect:pill.bounds toView:preview.superview];
-    const CGFloat overlap = CGRectGetMaxY(preview.frame) - (CGRectGetMinY(pillFrame) - 8.0);
-    if (overlap > 0.0) preview.center = CGPointMake(preview.center.x, preview.center.y - overlap);
+    if (pill != nil) {
+        objc_setAssociatedObject(pill, YTKACESeekTimeRaisedKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    ((void (*)(id, SEL))OriginalStartScrubbing)(receiver, selector);
+}
+
+static void YTKACESetStoryboardFrame(UIView *receiver, SEL selector, id frame) {
+    UIView *preview = YTKACESeekPreview(receiver);
+    UIImageView *imageView = YTKACEGet(preview, @"imageView");
+    if (![imageView isKindOfClass:UIImageView.class]) imageView = nil;
+    UIImage *previous = imageView.image;
+    ((void (*)(id, SEL, id))OriginalSetStoryboardFrame)(receiver, selector, frame);
+    if (imageView.image == nil || !YTKACESeekPreviewFitsFrame(receiver)) return;
+    if (imageView.image != previous) YTKACETrimSeekFrame(receiver, imageView, preview);
+    if (preview.hidden) return;
+    // The first frame can arrive after the preview has been placed.
+    const CGSize old = preview.bounds.size;
+    YTKACESizeSeekPreview(receiver, preview);
+    if (!CGSizeEqualToSize(old, preview.bounds.size)) YTKACEPlaceSeekPreview(receiver, preview);
+}
+
+static void YTKACEStoryboardLayout(UIView *receiver, SEL selector) {
+    UIView *preview = YTKACESeekPreview(receiver);
+    const CGRect bounds = preview.bounds;
+    const CGPoint center = preview.center;
+    ((void (*)(id, SEL))OriginalStoryboardLayout)(receiver, selector);
+    if (preview == nil || !YTKACESeekPreviewFitsFrame(receiver)) return;
+    if (objc_getAssociatedObject(preview, YTKACESeekRatioKey) == nil) return;
+    // YouTube sets its own size again on every layout, including in the middle of a drag.
+    preview.bounds = bounds;
+    preview.center = center;
+    YTKACESizeSeekPreview(receiver, preview);
 }
 
 #pragma mark - Install
@@ -661,6 +821,12 @@ void YTKACEInstallPlayerExtrasHooks(void) {
                               (IMP)YTKACECanShowBigBoards, &OriginalCanShowBigBoards);
     YTKACEInstallInstanceHook(@"YTInlinePlayerBarContainerView", @"didScrubToPoint:withTime:",
                               (IMP)YTKACEScrubToPoint, &OriginalScrubToPoint);
+    YTKACEInstallInstanceHook(@"YTInlinePlayerBarContainerView", @"setStoryboardFrame:",
+                              (IMP)YTKACESetStoryboardFrame, &OriginalSetStoryboardFrame);
+    YTKACEInstallInstanceHook(@"YTInlinePlayerBarContainerView", @"updateStoryboardLayout",
+                              (IMP)YTKACEStoryboardLayout, &OriginalStoryboardLayout);
+    YTKACEInstallInstanceHook(@"YTInlinePlayerBarContainerView", @"didStartScrubbing",
+                              (IMP)YTKACEStartScrubbing, &OriginalStartScrubbing);
     YTKACEInstallAudioTrack();
     YTKACEInstallInstanceHook(@"YTReelTopBarView", @"didMoveToWindow",
                               (IMP)YTKACEReelTopBarMove, &OriginalReelTopBarMove);
