@@ -1390,6 +1390,8 @@ YouTube doit être redémarré pour que cela prenne effet.";
 "The sort and filter button at the top of comments." = "Le bouton trier et filtrer en haut des commentaires.";
 "Remove Community Button" = "Retirer le bouton communauté";
 "The community button at the top of comments." = "Le bouton communauté en haut des commentaires.";
+"Remove Topics Filter" = "Retirer le filtre Sujets";
+"The Topics filter at the top of comments." = "Le filtre Sujets en haut des commentaires.";
 "Remove Top Bar" = "Retirer la barre du haut";
 "Remove Comment Box" = "Retirer la zone de commentaire";
 "The \"Add a comment\" box some Shorts show." = "La zone « Ajouter un commentaire » de certains Shorts.";

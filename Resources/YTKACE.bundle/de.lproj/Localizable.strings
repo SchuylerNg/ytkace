@@ -1390,6 +1390,8 @@ Wird erst nach einem Neustart von YouTube wirksam.";
 "The sort and filter button at the top of comments." = "Die Sortier- und Filtertaste oben in den Kommentaren.";
 "Remove Community Button" = "Community-Taste entfernen";
 "The community button at the top of comments." = "Die Community-Taste oben in den Kommentaren.";
+"Remove Topics Filter" = "Themen-Filter entfernen";
+"The Topics filter at the top of comments." = "Der Themen-Filter oben in den Kommentaren.";
 "Remove Top Bar" = "Obere Leiste entfernen";
 "Remove Comment Box" = "Kommentarfeld entfernen";
 "The \"Add a comment\" box some Shorts show." = "Das Feld „Kommentar hinzufügen“ mancher Shorts.";

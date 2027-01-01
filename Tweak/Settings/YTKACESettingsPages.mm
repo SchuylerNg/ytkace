@@ -2285,6 +2285,8 @@ static NSDictionary *YTKACEWatchPageDefinition(void) {
                                @"YTKACE.Preference.Comments.SortHidden"),
             YTKACEToggleDetail(@"Remove Community Button", @"The community button at the top of comments.",
                                @"YTKACE.Preference.Comments.CommunityHidden"),
+            YTKACEToggleDetail(@"Remove Topics Filter", @"The Topics filter at the top of comments.",
+                               @"YTKACE.Preference.Comments.TopicsHidden"),
             YTKACEToggleDetail(@"Search Comments", @"Adds a search button at the top of comments. Replies aren't searched.",
                                @"YTKACE.Preference.Comments.Search"),
             YTKACEToggleDetail(@"Remove Search Inside This Video", @"The search box in the video description.",

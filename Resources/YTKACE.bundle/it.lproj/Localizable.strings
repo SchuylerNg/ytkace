@@ -1390,6 +1390,8 @@ Richiede il riavvio di YouTube.";
 "The sort and filter button at the top of comments." = "Il pulsante ordina e filtra in cima ai commenti.";
 "Remove Community Button" = "Rimuovi pulsante community";
 "The community button at the top of comments." = "Il pulsante community in cima ai commenti.";
+"Remove Topics Filter" = "Rimuovi filtro Argomenti";
+"The Topics filter at the top of comments." = "Il filtro Argomenti in cima ai commenti.";
 "Remove Top Bar" = "Rimuovi barra superiore";
 "Remove Comment Box" = "Rimuovi casella commento";
 "The \"Add a comment\" box some Shorts show." = "La casella \"Aggiungi un commento\" di alcuni Shorts.";

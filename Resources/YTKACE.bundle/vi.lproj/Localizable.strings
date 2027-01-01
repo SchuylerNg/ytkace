@@ -1390,6 +1390,8 @@ Cần khởi động lại YouTube để có hiệu lực.";
 "The sort and filter button at the top of comments." = "Nút sắp xếp và lọc ở đầu bình luận.";
 "Remove Community Button" = "Xóa nút cộng đồng";
 "The community button at the top of comments." = "Nút cộng đồng ở đầu bình luận.";
+"Remove Topics Filter" = "Xóa bộ lọc Chủ đề";
+"The Topics filter at the top of comments." = "Bộ lọc Chủ đề ở đầu bình luận.";
 "Remove Top Bar" = "Xóa thanh trên cùng";
 "Remove Comment Box" = "Xóa ô bình luận";
 "The \"Add a comment\" box some Shorts show." = "Ô \"Thêm bình luận\" ở một số Shorts.";

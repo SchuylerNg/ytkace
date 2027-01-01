@@ -1407,6 +1407,8 @@ This requires a YouTube restart to take effect.";
 "The sort and filter button at the top of comments." = "The sort and filter button at the top of comments.";
 "Remove Community Button" = "Remove Community Button";
 "The community button at the top of comments." = "The community button at the top of comments.";
+"Remove Topics Filter" = "Remove Topics Filter";
+"The Topics filter at the top of comments." = "The Topics filter at the top of comments.";
 "Remove Top Bar" = "Remove Top Bar";
 "Remove Comment Box" = "Remove Comment Box";
 "The \"Add a comment\" box some Shorts show." = "The \"Add a comment\" box some Shorts show.";

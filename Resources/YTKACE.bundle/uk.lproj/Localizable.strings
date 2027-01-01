@@ -1347,6 +1347,8 @@
 "The sort and filter button at the top of comments." = "Кнопка сортування й фільтра вгорі коментарів.";
 "Remove Community Button" = "Прибрати кнопку спільноти";
 "The community button at the top of comments." = "Кнопка спільноти вгорі коментарів.";
+"Remove Topics Filter" = "Прибрати фільтр «За темою»";
+"The Topics filter at the top of comments." = "Фільтр «За темою» вгорі коментарів.";
 "Remove Top Bar" = "Прибрати верхню панель";
 "Remove Comment Box" = "Прибрати поле коментаря";
 "The \"Add a comment\" box some Shorts show." = "Поле «Додати коментар» у деяких Shorts.";

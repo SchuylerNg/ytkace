@@ -1264,6 +1264,103 @@ NSData *YTKACEElementWithoutLinkCards(NSData *entry) {
     return [NSData dataWithBytes:message.data() length:message.size()];
 }
 
+namespace {
+
+// The filters at the top of a video's comments: Top, Topics, Members, Newest. Each is a chip (2)
+// in a group (5), with what a tap asks for in 2: either a sort order or Topics.
+const uint64_t YTKACEFilterBarModelField = 400159923;
+const uint64_t YTKACEFilterGroupField = 5;
+const uint64_t YTKACEFilterSelectedField = 13;  // Counts the chips of all groups.
+const uint64_t YTKACEFilterChipField = 2;
+const uint64_t YTKACECommentsFormField = 304456058;
+const uint64_t YTKACECommentsTopicsField = 4;
+
+// Only comment filters carry this, so the walk can skip everything else.
+const std::string &YTKACECommentsFormTag(void) {
+    static const std::string tag = [] {
+        std::string bytes;
+        PBWriteVarint(bytes, (YTKACECommentsFormField << 3) | 2);
+        return bytes;
+    }();
+    return tag;
+}
+
+bool YTKACEIsTopicsChip(const PBField &chip) {
+    std::string message = chip.bytes;
+    for (const uint64_t number : {(uint64_t)2, (uint64_t)303917309, (uint64_t)1, YTKACECommentsFormField,
+                                  YTKACECommentsTopicsField}) {
+        std::vector<PBField> fields;
+        if (!PBParse(message, fields)) return false;
+        auto next = std::find_if(fields.begin(), fields.end(),
+                                 [&](const PBField &field) { return field.number == number && field.type == 2; });
+        if (next == fields.end()) return false;
+        std::string inner = next->bytes;
+        message.swap(inner);
+    }
+    return true;
+}
+
+bool YTKACEStripTopicsChip(std::string &bar) {
+    std::vector<PBField> fields;
+    if (!PBParse(bar, fields)) return false;
+    uint64_t selected = 0;
+    for (const PBField &field : fields) {
+        if (field.number == YTKACEFilterSelectedField && field.type == 0) selected = field.value;
+    }
+    bool changed = false;
+    uint64_t before = 0, after = 0, newSelected = 0;  // A removed selection falls back to the first, Top.
+    for (PBField &field : fields) {
+        if (field.number != YTKACEFilterGroupField || field.type != 2) continue;
+        std::vector<PBField> chips, kept;
+        if (!PBParse(field.bytes, chips)) return false;
+        for (PBField &chip : chips) {
+            if (chip.number == YTKACEFilterChipField && chip.type == 2) {
+                const uint64_t index = before++;
+                if (YTKACEIsTopicsChip(chip)) {
+                    changed = true;
+                    continue;
+                }
+                if (index == selected) newSelected = after;
+                after++;
+            }
+            kept.push_back(std::move(chip));
+        }
+        field.bytes = PBSerialize(kept);
+    }
+    if (!changed) return false;
+    for (PBField &field : fields) {
+        if (field.number == YTKACEFilterSelectedField && field.type == 0) field.value = newSelected;
+    }
+    bar = PBSerialize(fields);
+    return true;
+}
+
+int YTKACEStripTopicsChips(std::string &message, int depth) {
+    if (depth > 40) return 0;
+    std::vector<PBField> fields;
+    if (!PBParse(message, fields)) return 0;
+    int removed = 0;
+    for (PBField &field : fields) {
+        if (field.type != 2 || field.bytes.find(YTKACECommentsFormTag()) == std::string::npos) continue;
+        removed += field.number == YTKACEFilterBarModelField ? YTKACEStripTopicsChip(field.bytes)
+                                                             : YTKACEStripTopicsChips(field.bytes, depth + 1);
+    }
+    if (removed != 0) message = PBSerialize(fields);
+    return removed;
+}
+
+}  // namespace
+
+static NSData *YTKACEWithoutTopicsFilter(NSData *data) {
+    const std::string &tag = YTKACECommentsFormTag();
+    if (!YTKACEFeatureEnabled(@"YTKACE.Preference.Comments.TopicsHidden") ||
+        memmem(data.bytes, data.length, tag.data(), tag.size()) == NULL) return data;
+    std::string message((const char *)data.bytes, data.length);
+    const int removed = YTKACEStripTopicsChips(message, 0);
+    YTKACEDebugLog(@"commentfilters", @"topics filters removed=%d", removed);
+    return removed == 0 ? data : [NSData dataWithBytes:message.data() length:message.size()];
+}
+
 static NSData *YTKACEWithoutCardPages(NSData *data) {
     YTKACECardStrip strip;
     strip.membership = YTKACEFeatureEnabled(@"YTKACE.Preference.Overlay.MembershipCardHidden");
@@ -1308,6 +1405,7 @@ static NSData *YTKACERewrittenResponse(NSData *data) {
     if (data.length == 0 || !YTKACEFeatureEnabled(@"YTKACE.Preference.Enabled")) return data;
     data = YTKACEWithoutProducts(data, @"watch");
     data = YTKACEWithoutCardPages(data);
+    data = YTKACEWithoutTopicsFilter(data);
     NSArray *order = YTKACEPreferenceObject(@"YTKACE.Preference.ActionBar.Order");
     if (![order isKindOfClass:NSArray.class]) order = @[];
     NSMutableSet *hidden = [NSMutableSet set];

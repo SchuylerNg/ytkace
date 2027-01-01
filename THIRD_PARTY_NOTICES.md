@@ -40,6 +40,10 @@ MIT License, Copyright (c) 2026 Mark02.
 
 The idea of a search button in the comments header, and how it treats words, quoted phrases and replies, comes from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
 
+## Comment filters
+
+The idea of removing the Topics filter from comments, and the numbers of the fields that hold the filters, come from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.
+
 ## Shorts in the normal player
 
 The idea of opening Shorts in the normal player everywhere except the Shorts tab comes from the [Morphe](https://github.com/MorpheApp/morphe-patches) project. No Morphe code is used.

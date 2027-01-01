@@ -1390,6 +1390,8 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "The sort and filter button at the top of comments." = "Yorumların üstündeki sırala ve filtrele düğmesi.";
 "Remove Community Button" = "Topluluk düğmesini kaldır";
 "The community button at the top of comments." = "Yorumların üstündeki topluluk düğmesi.";
+"Remove Topics Filter" = "Konular filtresini kaldır";
+"The Topics filter at the top of comments." = "Yorumların üstündeki Konular filtresi.";
 "Remove Top Bar" = "Üst çubuğu kaldır";
 "Remove Comment Box" = "Yorum kutusunu kaldır";
 "The \"Add a comment\" box some Shorts show." = "Bazı Shorts'ta görünen \"Yorum ekle\" kutusu.";
