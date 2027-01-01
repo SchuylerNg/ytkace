@@ -1476,3 +1476,5 @@ This requires a YouTube restart to take effect." = "✅ Восстановлен
 "The Most relevant row of videos on Subscriptions." = "Ряд видео «Самые актуальные» в подписках.";
 "Open Shorts in Normal Player" = "Открывать Shorts в обычном плеере";
 "The Shorts tab keeps the Shorts player." = "На вкладке Shorts остаётся плеер Shorts.";
+"Open Links in Browser" = "Открывать ссылки в браузере";
+"Opens links in your default browser instead of inside YouTube." = "Открывает ссылки в браузере по умолчанию, а не внутри YouTube.";

@@ -79,6 +79,7 @@ YTKACE_FILES = \
 	Tweak/Features/Streaming/TVPlayback.mm \
 	Tweak/Features/Streaming/CastDiscovery.mm \
 	Tweak/Features/Interface/HomeTabs.mm \
+	Tweak/Features/Interface/FeedWidth.mm \
 	Tweak/UI/ExtraDim.mm \
 	Tweak/Features/Playback/RemoteSkip.mm \
 	Tweak/Features/Shorts/ShortsHooks.mm \
@@ -113,6 +114,7 @@ YTKACE_FILES = \
 	Tweak/Features/Interface/AiSList.mm \
 	Tweak/Features/Interface/AiSListReport.mm \
 	Tweak/Features/Interface/LinkCleaning.mm \
+	Tweak/Features/Interface/ExternalLinks.mm \
 	Tweak/Features/Interface/HapticHooks.mm \
 	Tweak/Features/Interface/MiscellaneousHooks.mm \
 	Tweak/Features/Interface/CopyCommentHooks.mm \

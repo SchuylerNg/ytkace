@@ -1476,3 +1476,5 @@ This requires a YouTube restart to take effect." = "✅ 再生の復帰機能は
 "The Most relevant row of videos on Subscriptions." = "登録チャンネルに表示される、関連度の高い動画の列です。";
 "Open Shorts in Normal Player" = "ショートを通常のプレーヤーで開く";
 "The Shorts tab keeps the Shorts player." = "ショートタブではショートのプレーヤーのままです。";
+"Open Links in Browser" = "リンクをブラウザで開く";
+"Opens links in your default browser instead of inside YouTube." = "リンクをYouTube内ではなくデフォルトのブラウザで開きます。";

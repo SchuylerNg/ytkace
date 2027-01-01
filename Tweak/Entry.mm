@@ -39,6 +39,7 @@ static void YTKACEInstallModules(void) {
     YTKACEInstallSponsorMenu();
     YTKACEInstallSponsorChapters();
     YTKACEInstallLinkCleaningHooks();
+    YTKACEInstallExternalLinksHooks();
     YTKACEInstallHapticHooks();
     YTKACEInstallAutoplayHooks();
     YTKACEInstallCaptionHooks();
@@ -79,6 +80,7 @@ static void YTKACEInstallModules(void) {
     YTKACEInstallYouTubeVolumeHooks();
     YTKACEInstallOverlayVisibilityHooks();
     YTKACEInstallContentVisibilityHooks();
+    YTKACEInstallFeedWidthHooks();
     YTKACEInstallNavigationVisibilityHooks();
     YTKACEInstallMiscellaneousHooks();
     YTKACEInstallCopyCommentHooks();

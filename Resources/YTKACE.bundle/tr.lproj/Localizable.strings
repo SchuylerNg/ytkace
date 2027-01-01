@@ -1476,3 +1476,5 @@ Geçerli olması için YouTube'un yeniden başlatılması gerekir.";
 "The Most relevant row of videos on Subscriptions." = "Abonelikler'deki “En alakalı” video sırası.";
 "Open Shorts in Normal Player" = "Shorts'u Normal Oynatıcıda Aç";
 "The Shorts tab keeps the Shorts player." = "Shorts sekmesi Shorts oynatıcısını kullanmaya devam eder.";
+"Open Links in Browser" = "Bağlantıları tarayıcıda aç";
+"Opens links in your default browser instead of inside YouTube." = "Bağlantıları YouTube içinde değil, varsayılan tarayıcında açar.";

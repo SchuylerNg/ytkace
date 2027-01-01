@@ -1476,3 +1476,5 @@ This requires a YouTube restart to take effect." = "✅ سيتم تثبيت آل
 "The Most relevant row of videos on Subscriptions." = "صف الفيديوهات «الأكثر صلة» في الاشتراكات.";
 "Open Shorts in Normal Player" = "فتح Shorts في المشغّل العادي";
 "The Shorts tab keeps the Shorts player." = "تبقى علامة تبويب Shorts على مشغّل Shorts.";
+"Open Links in Browser" = "فتح الروابط في المتصفح";
+"Opens links in your default browser instead of inside YouTube." = "يفتح الروابط في متصفحك الافتراضي بدلاً من داخل يوتيوب.";

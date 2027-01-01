@@ -1476,3 +1476,5 @@ Wird erst nach einem Neustart von YouTube wirksam.";
 "The Most relevant row of videos on Subscriptions." = "Die Videoreihe „Am relevantesten“ in den Abos.";
 "Open Shorts in Normal Player" = "Shorts im normalen Player öffnen";
 "The Shorts tab keeps the Shorts player." = "Der Shorts-Tab behält den Shorts-Player.";
+"Open Links in Browser" = "Links im Browser öffnen";
+"Opens links in your default browser instead of inside YouTube." = "Öffnet Links in deinem Standardbrowser statt in YouTube.";

@@ -722,18 +722,77 @@ static const void *YTKACEPiPPausedAssociation = &YTKACEPiPPausedAssociation;
 static const NSInteger YTKACEMediaStatePlaying = 3;
 static const NSInteger YTKACEMediaStatePaused = 4;
 
+// The YTPlayerPIPController of the video that played last.
+static __weak id YTKACEPiPPlaying;
+
+// iOS asks again only when told to; PiP being open is YouTube's to update.
+static void YTKACEPiPAskAgain(id ml) {
+    AVPictureInPictureController *avpip = YTKACEPiPIvar(ml, "_pictureInPictureController");
+    if ([avpip isKindOfClass:AVPictureInPictureController.class] && !avpip.isPictureInPictureActive &&
+        [avpip respondsToSelector:@selector(invalidatePlaybackState)]) {
+        [avpip invalidatePlaybackState];
+    }
+}
+
+// The layer's clock can still be stopped when a video starts or gets a new layer, and iOS
+// would go on thinking it's paused. Ask once more when it's running.
+static void YTKACEPiPAskAgainSoon(id ml) {
+    __weak id weakML = ml;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        id strongML = weakML;
+        if (strongML != nil) YTKACEPiPAskAgain(strongML);
+    });
+}
+
 static void YTKACEPiPMediaStateDidChange(id receiver, SEL selector, id video, NSInteger from, NSInteger to) {
     ((void (*)(id, SEL, id, NSInteger, NSInteger))OriginalPiPMediaState)(receiver, selector, video, from, to);
     if (to != YTKACEMediaStatePlaying && to != YTKACEMediaStatePaused) return;
     id ml = YTKACEPiPIvar(receiver, "_pipController");
     if (ml == nil) return;
     objc_setAssociatedObject(ml, YTKACEPiPPausedAssociation, @(to == YTKACEMediaStatePaused), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    // iOS asks again only when told to; PiP being open is YouTube's to update.
-    AVPictureInPictureController *avpip = YTKACEPiPIvar(ml, "_pictureInPictureController");
-    if ([avpip isKindOfClass:AVPictureInPictureController.class] && !avpip.isPictureInPictureActive &&
-        [avpip respondsToSelector:@selector(invalidatePlaybackState)]) {
-        [avpip invalidatePlaybackState];
-    }
+    YTKACEPiPAskAgain(ml);
+    if (to != YTKACEMediaStatePlaying) return;
+    YTKACEPiPPlaying = receiver;
+    YTKACEPiPAskAgainSoon(ml);
+}
+
+// PiP needs the layer the video is drawn in. YouTube takes it away from PiP when it
+// replaces that layer, such as when you come back after the screen was locked, and only
+// gives it the new one at the next play or pause. With one of its flags on it doesn't
+// check when you leave the app either, so PiP had nothing to show and didn't open.
+static IMP OriginalPiPWillRecreateLayer;
+static IMP OriginalPiPAppWillResign;
+
+static void YTKACEPiPReconnect(id pip, NSString *reason) {
+    id ml = YTKACEPiPIvar(pip, "_pipController");
+    SEL toggle = NSSelectorFromString(@"maybeTogglePictureInPicture");
+    if (ml == nil || ![pip respondsToSelector:toggle]) return;
+    if (YTKACEPiPBool(ml, @"pictureInPictureActive") || !YTKACEPiPBool(ml, @"contentSourceNeedsRefresh")) return;
+    // Also says no for videos and settings that shouldn't get PiP.
+    if (!YTKACEPiPBool(pip, @"canEnablePictureInPicture")) return;
+    ((void (*)(id, SEL))objc_msgSend)(pip, toggle);
+    YTKACEPiPAskAgainSoon(ml);
+    YTKACEDebugLog(@"pip", @"layer missing (%@), connected=%d", reason,
+                   !YTKACEPiPBool(ml, @"contentSourceNeedsRefresh"));
+}
+
+static void YTKACEPiPWillRecreateLayer(id receiver, SEL selector) {
+    ((void (*)(id, SEL))OriginalPiPWillRecreateLayer)(receiver, selector);
+    __weak id weakML = receiver;
+    // The new layer is there once this turn of the main queue is over.
+    dispatch_async(dispatch_get_main_queue(), ^{
+        id ml = weakML;
+        id pip = YTKACEPiPPlaying;
+        if (ml != nil && pip != nil && YTKACEPiPIvar(pip, "_pipController") == ml) YTKACEPiPReconnect(pip, @"replaced");
+    });
+}
+
+static void YTKACEPiPAppWillResign(id receiver, SEL selector) {
+    ((void (*)(id, SEL))OriginalPiPAppWillResign)(receiver, selector);
+    if (receiver != YTKACEPiPPlaying) return;
+    YTKACEPiPReconnect(receiver, @"leaving");
+    id ml = YTKACEPiPIvar(receiver, "_pipController");
+    if (ml != nil) YTKACEPiPAskAgain(ml);
 }
 
 // The rate of the layer PiP would show, or -1 if there's no way to tell.
@@ -888,6 +947,10 @@ void YTKACEInstallPiPHooks(void) {
                               (IMP)YTKACEPiPDeactivate, &OriginalPiPDeactivate);
     YTKACEInstallInstanceHook(@"YTPlayerPIPController", @"singleVideo:mediaStateDidChangeFromState:toState:",
                               (IMP)YTKACEPiPMediaStateDidChange, &OriginalPiPMediaState);
+    YTKACEInstallInstanceHook(@"MLPIPControllerImpl", @"renderingViewWillRecreateDisplayLayer",
+                              (IMP)YTKACEPiPWillRecreateLayer, &OriginalPiPWillRecreateLayer);
+    YTKACEInstallInstanceHook(@"YTPlayerPIPController", @"appWillResignActive",
+                              (IMP)YTKACEPiPAppWillResign, &OriginalPiPAppWillResign);
     YTKACEInstallInstanceHook(@"MLPIPControllerImpl", @"pictureInPictureControllerIsPlaybackPaused:",
                               (IMP)YTKACEPiPIsPlaybackPaused, &OriginalIsPlaybackPaused);
     YTKACERegisterOverlayConfigurator(@"pip", ^(UIView *overlay, UIStackView *stack) {
